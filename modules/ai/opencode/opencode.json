@@ -31,6 +31,11 @@
         "Authorization": "Bearer $RESPONDENT_MCP_TOKEN"
       },
       "enabled": true
+    },
+    "kali": {
+      "type": "local",
+      "command": ["/Users/alevsk/Development/MCP-Kali-Server/.venv/bin/python", "/Users/alevsk/Development/MCP-Kali-Server/mcp_server.py", "--server", "http://192.168.64.5:5000/"],
+      "enabled": true
     }
   },
   "provider": {
@@ -41,6 +46,9 @@
         "baseURL": "http://localhost:1234/v1"
       },
       "models": {
+        "orcasaq-2-cyber-27b-uncensored": {
+          "name": "orcasaq-2-cyber-27b-uncensored"
+        },
         "kimi-dev-72b": {
           "name": "kimi-dev-72b"
         },

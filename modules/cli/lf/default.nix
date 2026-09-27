@@ -50,17 +50,20 @@
     open / up     l  <enter>  h            e  nvim   o  open   O  Quick Look
                   markdown: l/enter = mdless (read)   e = nvim (edit)
     select        <space>  v invert  u unselect  V visual
-    yank / paste  y copy  d cut  p paste  c clear  Y copy path  <a-y> copy name
+    yank / paste  y copy  d cut  p paste  c clear
+                  Y path  <a-y> name  <a-c> contents  <a-f> Finder file  <a-r> relative
     delete        D  <delete>   (macOS Trash, not rm)
-    files         a mkdir (and enter)  A touch  r rename  R bulk-rename  + chmod +x
-    archives      x extract   Z archive
+    files         a mkdir (and enter)  A touch  <a-n> new+edit  r rename  R bulk-rename
+                  + chmod +x  <a-d> duplicate  * select same ext
+    archives      x extract   Z tar.gz
     hidden        .  or  zh
     preview       zp toggle   i pager (mdless for markdown, bat otherwise)
     goto          gh ~   gn ~/nix   gd ~/Downloads   gD ~/Development
                   gc ~/.config   gt /tmp   gr git-root   go Finder   gL follow symlink
     jump          zz zoxide   zf/<c-t> fuzzy file   ze fuzzy edit   zg fuzzy grep
                   F live-filter current dir
-    git / agents  gl lazygit   gk hunk   gw herdr
+    git / agents  gl lazygit   gk hunk   gb branch  gw herdr
+    tmux          T split   <a-t> new window   <a-e> nvim in this dir
     shell         w shell   ! cmd   $ cmd   U du
     quit          q  (zsh `lf` cd's you to the last directory)
   '';
@@ -154,7 +157,8 @@ in {
       incfilter = true;
       dirfirst = true;
       dirpreviews = true;
-      dircounts = true;
+      # Counting entries in every visible directory is a full readdir per row.
+      dircounts = false;
       mouse = true;
       relativenumber = true;
       number = false;
@@ -205,20 +209,14 @@ in {
       setlocal ~/Desktop reverse
 
       # Refresh prompt with git branch + terminal title; feed zoxide.
+      # One git call (not rev-parse + branch + hash). zoxide miss is silent.
       cmd on-cd &{{
-          if command -v zoxide >/dev/null 2>&1; then
-              zoxide add "$PWD" || true
-          fi
+          zoxide add -- "$PWD" 2>/dev/null || true
           e=$(printf '\033')
           gitfmt=""
-          if git -C "$PWD" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-              branch=$(git -C "$PWD" branch --show-current 2>/dev/null || true)
-              if [ -z "$branch" ]; then
-                  branch=$(git -C "$PWD" rev-parse --short HEAD 2>/dev/null || true)
-              fi
-              if [ -n "$branch" ]; then
-                  gitfmt=" ''${e}[${fg "base0E"}m ''${branch}''${e}[0m"
-              fi
+          branch=$(git -C "$PWD" branch --show-current 2>/dev/null || true)
+          if [ -n "$branch" ]; then
+              gitfmt=" ''${e}[${fg "base0E"}m ''${branch}''${e}[0m"
           fi
           fmt="''${e}[${fg "base0D"}m''${e}[0m ''${e}[1;${fg "base0D"}m%d''${e}[0m''${e}[1;${fg "base06"}m%f''${e}[0m''${gitfmt}%S''${e}[${fg "base04"}m%u@%h ''${e}[0m"
           lf -remote "send $id set promptfmt \"$fmt\""
@@ -231,46 +229,41 @@ in {
 
       cmd open ''${{
           set -f
+          # Extension first so we don't pay for file(1) on the common path.
           # Markdown: read with mdless. Edit with `e` (nvim).
           case "$f" in
               *.md|*.markdown|*.mdx|*.mkd|*.MD)
-                  if command -v mdless >/dev/null 2>&1; then
-                      mdless $fx
-                  else
-                      ''${EDITOR:-nvim} $fx
-                  fi
-                  exit 0
-                  ;;
-          esac
-          mime=$(file --mime-type -Lb "$f" 2>/dev/null || echo application/octet-stream)
-          case "$mime" in
-              text/markdown|text/x-markdown)
                   mdless $fx
                   ;;
-              text/*|application/json|application/javascript|application/xml|application/toml|application/x-sh|application/x-shellscript|application/x-empty|inode/x-empty)
-                  ''${EDITOR:-nvim} $fx
-                  ;;
-              image/*)
+              *.jpg|*.jpeg|*.png|*.gif|*.webp|*.svg|*.pdf)
                   open $fx >/dev/null 2>&1 &
                   ;;
-              video/*|audio/*)
+              *.mp4|*.mkv|*.mov|*.webm|*.avi|*.mp3|*.flac|*.m4a|*.wav)
                   if [ -d /Applications/IINA.app ]; then
                       open -a IINA $fx >/dev/null 2>&1 &
                   else
                       open $fx >/dev/null 2>&1 &
                   fi
                   ;;
-              application/pdf)
-                  open $fx >/dev/null 2>&1 &
+              *.nix|*.toml|*.yml|*.yaml|*.json|*.txt|*.conf|*.ini|*.sh|*.bash|*.zsh|*.py|*.go|*.rs|*.ts|*.js|*.lua|*.vim)
+                  ''${EDITOR:-nvim} $fx
                   ;;
               *)
-                  case "$f" in
-                      *.nix|*.toml|*.yml|*.yaml|*.json|*.txt|*.conf|*.ini)
+                  mime=$(file --mime-type --brief -- "$f" 2>/dev/null || echo application/octet-stream)
+                  case "$mime" in
+                      text/markdown|text/x-markdown) mdless $fx ;;
+                      text/*|application/json|application/javascript|application/xml|application/toml|application/x-sh|application/x-shellscript|application/x-empty|inode/x-empty)
                           ''${EDITOR:-nvim} $fx
                           ;;
-                      *)
-                          open $fx >/dev/null 2>&1 &
+                      image/*|application/pdf) open $fx >/dev/null 2>&1 & ;;
+                      video/*|audio/*)
+                          if [ -d /Applications/IINA.app ]; then
+                              open -a IINA $fx >/dev/null 2>&1 &
+                          else
+                              open $fx >/dev/null 2>&1 &
+                          fi
                           ;;
+                      *) open $fx >/dev/null 2>&1 & ;;
                   esac
                   ;;
           esac
@@ -311,6 +304,71 @@ in {
           basename "$f" | tr -d '\n' | pbcopy
           lf -remote "send $id echomsg copied name"
       }}
+      cmd copy-contents %{{
+          if [ -f "$f" ]; then
+              pbcopy < "$f"
+              lf -remote "send $id echomsg copied contents"
+          else
+              lf -remote "send $id echoerr not a regular file"
+          fi
+      }}
+      cmd copy-rel %{{
+          rel=$(realpath --relative-to="$PWD" "$f" 2>/dev/null || basename "$f")
+          printf '%s' "$rel" | pbcopy
+          lf -remote "send $id echomsg copied relative path"
+      }}
+      cmd copy-finder %{{
+          osascript -e "set the clipboard to (POSIX file \"$(realpath "$f")\")" >/dev/null 2>&1
+          lf -remote "send $id echomsg copied as Finder file"
+      }}
+      cmd duplicate ''${{
+          set -f
+          for src in $fx; do
+              dir=$(dirname "$src")
+              base=$(basename "$src")
+              case "$base" in
+                  *.*) name=''${base%.*}; ext=.''${base##*.} ;;
+                  *) name=$base; ext= ;;
+              esac
+              dest="$dir/''${name}.copy$ext"
+              n=1
+              while [ -e "$dest" ]; do
+                  dest="$dir/''${name}.copy$n$ext"
+                  n=$((n + 1))
+              done
+              cp -R "$src" "$dest"
+          done
+          lf -remote "send $id reload"
+      }}
+      cmd select-ext ''${{
+          set -f
+          case "$f" in
+              *.*) ext=''${f##*.} ;;
+              *)
+                  lf -remote "send $id echoerr no extension"
+                  exit 0
+                  ;;
+          esac
+          lf -remote "send $id glob-select '*.$ext'"
+      }}
+      cmd mkedit ''${{
+          set -f
+          touch -- "$1"
+          ''${EDITOR:-nvim} "$1"
+          lf -remote "send $id select \"$1\""
+      }}
+      cmd git-branch ''${{
+          git rev-parse --is-inside-work-tree >/dev/null 2>&1 || {
+              lf -remote "send $id echoerr not a git repository"
+              exit 0
+          }
+          branch=$(git branch --format='%(refname:short)' | fzf --reverse --prompt='branch> ') || exit 0
+          [ -n "$branch" ] && git checkout "$branch"
+          lf -remote "send $id reload"
+      }}
+      cmd tmux-split $tmux split-window -h -c "$PWD"
+      cmd tmux-window $tmux new-window -c "$PWD"
+      cmd nvim-dir $nvim .
       cmd toggle-preview %{{
           if [ "$lf_preview" = true ]; then
               lf -remote "send $id :set preview false; set ratios 1:5"
@@ -447,6 +505,15 @@ in {
       X = "$$f";
       Y = "copy-path";
       "<a-y>" = "copy-name";
+      "<a-c>" = "copy-contents";
+      "<a-f>" = "copy-finder";
+      "<a-r>" = "copy-rel";
+      "<a-d>" = "duplicate";
+      "<a-n>" = "push :mkedit<space>";
+      "<a-e>" = "nvim-dir";
+      "*" = "select-ext";
+      T = "tmux-split";
+      "<a-t>" = "tmux-window";
       U = "!du -sh $fx";
       i = "pager";
       o = "&open \"$f\"";
@@ -464,6 +531,7 @@ in {
       gc = "cd ~/.config";
       gt = "cd /tmp";
       gr = "git-root";
+      gb = "git-branch";
       go = "finder";
       gF = "reveal";
       gL = "follow";
@@ -493,5 +561,10 @@ in {
       [[ -n "$dir" && -d "$dir" ]] && cd "$dir"
     }
     alias lf='lfcd'
+
+    # zoxide: `z`/`zi` in the shell, and lf's zz/on-cd share the same database.
+    if command -v zoxide >/dev/null 2>&1; then
+      eval "$(zoxide init zsh)"
+    fi
   '';
 }

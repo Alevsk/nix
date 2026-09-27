@@ -6,8 +6,8 @@
     enable = true;
 
     brews = [
-      "ansible"
       "alevsk/tap/natop"
+      "ansible"
       "ast-grep"
       "awscli"
       "azure-cli"
@@ -71,6 +71,7 @@
       "stripe-cli"
       "swiftlint"
       "trufflehog"
+      "util-linux"
       "uv"
       "watch"
       "xcodegen"
@@ -93,7 +94,7 @@
       "blender"
       "burp-suite"
       "caido"
-      "claude-code"
+      "claude-code@latest"
       "codex"
       "comfy"
       "discord"

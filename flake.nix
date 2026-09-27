@@ -20,7 +20,10 @@
     # stanzas as they ship, and an older brew core throws "undefined method '<stanza>'".
     # 2026-07-29: bumped 5.1.15 -> 6.0.13; the `firefox` cask started using the
     # `command_wrapper` artifact (Homebrew/brew#23183), which 6.0.1 does not implement.
-    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/6.0.13";
+    # 2026-09-23: bumped 6.0.13 -> 7.0.6; Homebrew 7.x changed startup/config.rb to use
+    # ENV.fetch("HOMEBREW_ORIGINAL_BREW_FILE") which crashes with KeyError when the
+    # nix-patched brew version is older than the system brew.
+    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.6";
     # Optional: Declarative tap management
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
