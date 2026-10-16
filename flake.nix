@@ -108,8 +108,10 @@
         {
           homebrew.taps = [
             "alevsk/tap"
+            "elevenlabs/tap"
             "gentleman-programming/tap"
             "higgsfield-ai/tap"
+            "resend/cli"
             "rjyo/moshi"
             "typewhisper/tap"
           ];

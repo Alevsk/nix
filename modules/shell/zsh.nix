@@ -46,6 +46,8 @@
       claudette = "claude --dangerously-skip-permissions";
       wclaude = "CLAUDE_CONFIG_DIR=$HOME/.claude-work claude";
       wclaudette = "CLAUDE_CONFIG_DIR=$HOME/.claude-work claude --dangerously-skip-permissions";
+      lclaude = "CLAUDE_CONFIG_DIR=$HOME/.claude-lenin claude";
+      lclaudette = "CLAUDE_CONFIG_DIR=$HOME/.claude-lenin claude --dangerously-skip-permissions";
     };
 
     initContent = let

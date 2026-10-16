@@ -17,6 +17,7 @@
       "dive"
       "doctl"
       "duckdb"
+      "elevenlabs/tap/elevenlabs"
       "ffmpeg"
       "gemini-cli" # better support and maintenance in brew than nix store
       "gentleman-programming/tap/engram"
@@ -62,6 +63,7 @@
       "prowler"
       "python@3.13"
       "qpdf"
+      "resend/cli/resend"
       "ripgrep"
       "rjyo/moshi/moshi-hook"
       "rtk"
