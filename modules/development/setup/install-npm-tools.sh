@@ -13,6 +13,7 @@ NPM_TOOLS=(
     "ccusage=ccusage"
     "gws=@googleworkspace/cli"
     "uipro=uipro-cli"
+    "cf=cf"
 )
 
 for tool_entry in "${NPM_TOOLS[@]}"; do

@@ -1,6 +1,6 @@
 ---
 name: extract-voice
-description: Use when the user wants to analyze writing samples to extract voice patterns, create voice-replicating prompts, or refine content generation prompts to match a specific writing style
+description: Use when the user wants to analyze writing samples to extract voice patterns, create voice-replicating prompts, or refine content generation prompts to match a specific writing style (voice DNA, tone of voice, "write like me", ghostwriting prompts)
 ---
 
 # Voice Extractor Skill Guide
@@ -36,7 +36,7 @@ Extract voice patterns from writing samples and generate production-ready prompt
    **Linguistic Fingerprints**
    - Signature phrases or sentence structures
    - Punctuation habits (em dashes, ellipses, question chains)
-   - Arrow syntax usage (->)
+   - Symbol/notation habits (e.g. arrows ->, slashes, ALL CAPS)
    - List formatting preferences
    - Emoji/symbol usage (or absence)
 
@@ -87,8 +87,8 @@ Extract voice patterns from writing samples and generate production-ready prompt
 
 ### Phase 3: Iterative Refinement
 
-1. **Run Experiments**: Use codex skill with gpt-5 to test prompts
-2. **Create Experiment Folders**: `example-1/`, `example-2/`, etc.
+1. **Run Experiments**: Test each prompt version in a fresh context that did not write it: a subagent if the harness has one, a separate non-interactive CLI run (e.g. `codex exec`, `claude -p`, `gemini -p`), or ask the user to run it in their target tool. Ideally use the model that will run the prompt in production.
+2. **Create Experiment Folders**: `experiment-1/`, `experiment-2/`, etc.
 3. **Each Folder Contains**:
    - `PROMPT.md` - The prompt version being tested
    - `INPUT.txt` - Test input(s)
@@ -146,15 +146,9 @@ After analysis, I'll create:
 Shall I proceed with the analysis?
 ```
 
-## Integration with Codex
+## Testing Prompts
 
-When testing prompts:
-1. Use codex skill with gpt-5 model, medium reasoning effort
-2. Test with varied inputs (single topic, multi-topic, different lengths)
-3. Verify variety across multiple generations
-4. Store all experiments for reference
-
-Resume syntax for continued refinement:
-```bash
-echo "Generate post about [topic]" | codex exec --skip-git-repo-check resume --last 2>/dev/null
-```
+1. Generate from a fresh context (see Phase 3), never the one that wrote the prompt
+2. Test varied inputs (single topic, multi-topic, short and long)
+3. Generate several outputs per input to verify variety
+4. Save every run in its experiment folder

@@ -1,76 +1,42 @@
 {
-  config,
   lib,
   pkgs,
+  ai,
   ...
 }: {
-  home.file.".claude/CLAUDE.md" = {
-    source = ./CLAUDE.md;
-  };
+  home.file =
+    {
+      # Claude has no user-level AGENTS.md, so the shared file is linked as CLAUDE.md
+      ".claude/CLAUDE.md".source = ai.agentsMd;
+    }
+    # Claude does not scan ~/.agents/skills: mirror the portable skills,
+    # plus Claude-only skills (./skills) that must not reach other harnesses
+    // ai.mkSkills ".claude/skills" ai.skillsRoot ai.portableSkills
+    // ai.mkSkills ".claude/skills" ./skills (ai.dirsIn ./skills);
 
-  # Copy agents folder to ~/.claude/agents
-  home.file.".claude/agents" = {
-    source = ./agents;
-    recursive = true;
-  };
+  # ~/.claude.json and ~/.claude/settings.json are Claude-owned: merge keys only.
+  home.activation.setupClaude = lib.hm.dag.entryAfter ["writeBoundary"] (lib.concatStrings [
+    (ai.merge "json" ".claude.json" "mcpServers" ai.mcp.claude)
+    # Superpowers retired: the persona plus built-in plan mode, /code-review and
+    # /security-review cover it without a forced skill check on every turn
+    (ai.merge "json" ".claude/settings.json" "enabledPlugins" {
+      "superpowers@claude-plugins-official" = false;
+    })
+  ]);
 
-  # Copy skills folder to ~/.claude/skills
-  home.file.".claude/skills" = {
-    source = ./skills;
-    recursive = true;
-  };
-
-  # Merge MCP servers into existing ~/.claude.json
-  home.activation.setupClaudeMCP = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    CLAUDE_CONFIG="$HOME/.claude.json"
-
-    # Create ~/.claude.json if it doesn't exist
-    if [ ! -f "$CLAUDE_CONFIG" ]; then
-      echo '{}' > "$CLAUDE_CONFIG"
-    fi
-
-    # Read MCP servers configuration from JSON file
-    MCP_SERVERS='${builtins.readFile ./mcp-servers.json}'
-
-    # Replace all $VARIABLE patterns with values from .env if it exists
-    if [ -f "$HOME/nix/.env" ]; then
-      echo "Loading environment variables from .env..."
-      # Create a temporary variable with substituted values
-      MCP_SERVERS_SUBSTITUTED="$MCP_SERVERS"
-
-      # Read each line from .env and perform substitution
-      while IFS='=' read -r key value; do
-        # Skip comments and empty lines
-        [[ "$key" =~ ^#.*$ || -z "$key" ]] && continue
-        # Replace $KEY with actual value in the JSON
-        MCP_SERVERS_SUBSTITUTED=$(echo "$MCP_SERVERS_SUBSTITUTED" | sed "s/\\\$$key/$value/g")
-      done < "$HOME/nix/.env"
+  # chrome-for-testing for the Playwright MCP --isolated mode. A marker file
+  # avoids re-running npx on every switch; delete it to force a reinstall.
+  home.activation.installPlaywrightBrowser = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    pwBrowsers="$HOME/.cache/ms-playwright"
+    pwMarker="$pwBrowsers/.chrome-for-testing-installed"
+    if [ -f "$pwMarker" ]; then
+      :
+    elif [[ -v DRY_RUN ]]; then
+      echo "would install chrome-for-testing for Playwright MCP"
+    elif PLAYWRIGHT_BROWSERS_PATH="$pwBrowsers" ${pkgs.nodejs}/bin/npx -y @playwright/mcp install-browser chrome-for-testing; then
+      touch "$pwMarker"
     else
-      echo ".env file not found at $HOME/nix/.env - using defaults"
-      MCP_SERVERS_SUBSTITUTED="$MCP_SERVERS"
-    fi
-
-    # Merge the configurations using jq
-    $DRY_RUN_CMD ${pkgs.jq}/bin/jq --argjson mcpConfig "$MCP_SERVERS_SUBSTITUTED" \
-      '. * $mcpConfig' "$CLAUDE_CONFIG" > "$CLAUDE_CONFIG.tmp" && \
-      mv "$CLAUDE_CONFIG.tmp" "$CLAUDE_CONFIG"
-
-    echo "Updated Claude MCP configuration"
-  '';
-
-  # Install chrome-for-testing browser for Playwright MCP --isolated mode.
-  # Uses a marker file to avoid re-running npx on every rebuild.
-  # Delete ~/.cache/ms-playwright/.chrome-for-testing-installed to force reinstall.
-  home.activation.installPlaywrightBrowser = lib.hm.dag.entryAfter ["setupClaudeMCP"] ''
-    export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
-    MARKER="$PLAYWRIGHT_BROWSERS_PATH/.chrome-for-testing-installed"
-    if [ ! -f "$MARKER" ]; then
-      echo "Installing chrome-for-testing for Playwright MCP..."
-      $DRY_RUN_CMD ${pkgs.nodejs}/bin/npx @playwright/mcp install-browser chrome-for-testing && \
-        touch "$MARKER" || \
-        echo "Warning: Failed to install chrome-for-testing browser"
-    else
-      echo "chrome-for-testing already installed (remove $MARKER to force reinstall)"
+      echo "warning: failed to install chrome-for-testing for Playwright MCP" >&2
     fi
   '';
 }

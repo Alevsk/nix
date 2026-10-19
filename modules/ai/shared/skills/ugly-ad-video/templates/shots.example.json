@@ -1,0 +1,25 @@
+{
+  "_about": "AI character shots for hf_shots.py. Worked example from the Reelify ad. Stills are cheap (0.12 cr each on Soul); videos are the real spend (seedance_2_0 720p 4s = 18 cr, kling3_0 pro 4s = 10 cr).",
+  "aspect_ratio": "9:16",
+  "character": {
+    "soul_id": "581fe201-c2ca-4eb3-8a6b-b745f59ac2c1",
+    "_alt_no_soul": "omit soul_id, set \"reference_image\": \"inputs/character.png\" and still_model nano_banana_pro",
+    "look": "clear round glasses, cream knit headband, oatmeal turtleneck"
+  },
+  "still_model": "text2image_soul_v2",
+  "still_params": {"quality": "2k"},
+  "video_model": "seedance_2_0",
+  "video_params": {"resolution": "720p", "duration": 4, "genre": "comedy", "generate_audio": false},
+  "shots": [
+    {
+      "id": "hook",
+      "still_prompt": "iPhone front-camera selfie, young woman at her home desk, staring off-camera right in disbelief, lips slightly parted, plain off-white wall, soft window daylight from left, slightly overexposed, natural skin texture, light phone grain, off-center framing with empty space above her head, slight selfie tilt, amateur UGC photo, no text, no logos",
+      "motion_prompt": "handheld front-camera selfie video, she slowly pulls her glasses off with her right hand in disbelief, bites the tip of the glasses arm, then freezes with a dazed blank stare off-camera to the right, subtle natural phone wobble, no talking, single continuous shot, no camera cut"
+    },
+    {
+      "id": "payoff",
+      "still_prompt": "iPhone front-camera selfie, same young woman, same room and window light, looking straight into the lens with a smug half smile, one eyebrow slightly raised, plain off-white wall, slightly overexposed, natural skin texture, phone grain, off-center, empty space above her head, amateur UGC photo, no phone in frame, no text, no logos",
+      "motion_prompt": "handheld front-camera selfie video, she holds a smug half smile into the lens, slowly raises her eyebrows, then points her index finger at the camera with a small nod, subtle phone wobble, no talking, single continuous shot, no camera cut"
+    }
+  ]
+}

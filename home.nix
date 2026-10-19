@@ -88,11 +88,7 @@ in {
     dockerRuntime = dockerRuntime;
   };
   imports = [
-    ./modules/ai/claude
-    ./modules/ai/codex
-    ./modules/ai/gemini
-    ./modules/ai/opencode
-    ./modules/ai/px0
+    ./modules/ai
     ./modules/cli/fzf.nix
     ./modules/cli/gcloud.nix
     ./modules/cli/lf

@@ -1,0 +1,241 @@
+{
+  "_about": "Worked example: Reelify 'nobody told me' ad (19.8s, EN+ES). Recording steps = segments step1..5; the AI shots come from hf_shots.py (gen/<id>.mp4).",
+  "canvas": {
+    "w": 720,
+    "h": 1280,
+    "fps": 30
+  },
+  "langs": [
+    "en",
+    "es"
+  ],
+  "output": "out/reelify_ugly_ad_{lang}.mp4",
+  "segments": [
+    {
+      "id": "hook",
+      "src": "gen/hook.mp4",
+      "in": 0,
+      "out": 3.4,
+      "grain": 6
+    },
+    {
+      "id": "step1",
+      "src": "inputs/recording.MOV",
+      "in": 13.4,
+      "out": 15.4,
+      "speed": 2.0,
+      "crop": [
+        560,
+        160,
+        40
+      ]
+    },
+    {
+      "id": "step2",
+      "src": "inputs/recording.MOV",
+      "in": 16.8,
+      "out": 19.5,
+      "speed": 1.5,
+      "crop": [
+        480,
+        160,
+        233
+      ]
+    },
+    {
+      "id": "step3",
+      "src": "inputs/recording.MOV",
+      "in": 22.6,
+      "out": 24.0,
+      "speed": 1.4,
+      "crop": [
+        520,
+        180,
+        230
+      ]
+    },
+    {
+      "id": "step4",
+      "src": "inputs/recording.MOV",
+      "in": 34.75,
+      "out": 38.2,
+      "speed": 1.5,
+      "crop": [
+        440,
+        260,
+        240
+      ]
+    },
+    {
+      "id": "step5",
+      "src": "inputs/recording.MOV",
+      "in": 46.6,
+      "out": 50.0,
+      "speed": 2.6,
+      "crop": [
+        560,
+        160,
+        280
+      ]
+    },
+    {
+      "id": "result",
+      "type": "swipe",
+      "transition": 0.15,
+      "phone_look": {
+        "tilt_deg": -3
+      },
+      "grain": 8,
+      "clips": [
+        {
+          "src": "inputs/fitness-1.mp4",
+          "in": 0,
+          "out": 0.95
+        },
+        {
+          "src": "inputs/ugc-1.mp4",
+          "in": 0.3,
+          "out": 1.25
+        },
+        {
+          "src": "inputs/ugc-2.mp4",
+          "in": 0.3,
+          "out": 1.25
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "src": "gen/payoff.mp4",
+      "in": 0,
+      "out": 4.0,
+      "freeze": 2.4,
+      "freeze_darken": 0.12,
+      "grain": 6
+    }
+  ],
+  "captions": [
+    {
+      "seg": "hook",
+      "y": 170,
+      "style": "classic",
+      "size": 48,
+      "text": {
+        "en": "why did nobody tell me|I can build my own video|app for my customers😭😭",
+        "es": "nadie me avisó que|ya puedo tener mi app|de videos pa mis clientes😭😭"
+      }
+    },
+    {
+      "seg": "step1",
+      "y": 580,
+      "style": "classic",
+      "size": 48,
+      "text": {
+        "en": "go to Claude|connectors",
+        "es": "entra a Claude|conectores"
+      }
+    },
+    {
+      "seg": "step2",
+      "y": 740,
+      "style": "classic",
+      "size": 48,
+      "text": {
+        "en": "paste this link",
+        "es": "pega este link"
+      }
+    },
+    {
+      "seg": "step3",
+      "y": 600,
+      "style": "classic",
+      "size": 48,
+      "text": {
+        "en": "it checks itself✅",
+        "es": "se verifica solo✅"
+      }
+    },
+    {
+      "seg": "step4",
+      "y": 580,
+      "style": "classic",
+      "size": 50,
+      "text": {
+        "en": "hit Connect👇",
+        "es": "dale Connect👇"
+      }
+    },
+    {
+      "seg": "step5",
+      "y": 520,
+      "style": "classic",
+      "size": 54,
+      "text": {
+        "en": "that's it??🤯",
+        "es": "¿¿ya está??🤯"
+      }
+    },
+    {
+      "seg": "result",
+      "y": 200,
+      "style": "box",
+      "size": 42,
+      "text": {
+        "en": "now Claude drops my videos|straight into my app🔥",
+        "es": "ahora Claude sube mis videos|directo a mi app🔥"
+      }
+    },
+    {
+      "seg": "payoff",
+      "to": 4.0,
+      "y": 200,
+      "style": "box",
+      "size": 44,
+      "text": {
+        "en": "my customers just|swipe them like tiktok😭",
+        "es": "mis clientes solo|los deslizan como tiktok😭"
+      }
+    },
+    {
+      "seg": "payoff",
+      "from": 4.0,
+      "y": 170,
+      "style": "box",
+      "size": 46,
+      "text": {
+        "en": "literally just search|reelify.dev",
+        "es": "literal solo busca|reelify.dev"
+      }
+    },
+    {
+      "seg": "payoff",
+      "from": 4.0,
+      "y": 325,
+      "style": "dark",
+      "size": 30,
+      "text": {
+        "en": "free to start 👇",
+        "es": "gratis para empezar 👇"
+      }
+    }
+  ],
+  "audio": {
+    "music": null,
+    "music_gain": 1.0,
+    "fade_out": 0.5,
+    "sfx": [],
+    "_example_sfx": [
+      {
+        "src": "inputs/sfx/whoosh.wav",
+        "seg": "step1",
+        "offset": 0,
+        "gain": 0.4
+      },
+      {
+        "src": "inputs/sfx/pop.wav",
+        "seg": "step4",
+        "offset": 2.1
+      }
+    ]
+  }
+}
