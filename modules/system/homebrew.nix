@@ -6,6 +6,7 @@
     enable = true;
 
     brews = [
+      "yt-dlp"
       "alevsk/tap/natop"
       "ansible"
       "ast-grep"
