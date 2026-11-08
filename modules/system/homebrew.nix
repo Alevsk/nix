@@ -83,14 +83,14 @@
     ];
 
     casks = [
-      "1password"
       "1password-cli"
+      "1password"
       "alacritty"
       "android-commandlinetools"
       "another-redis-desktop-manager"
-      "antigravity"
       "antigravity-cli"
       "antigravity-ide"
+      "antigravity"
       "balenaetcher"
       "bambu-studio"
       "beekeeper-studio"
@@ -118,6 +118,7 @@
       "little-snitch"
       "lm-studio"
       "macdown"
+      "muse-code"
       "neo4j-desktop"
       "ngrok"
       "obs"

@@ -2,8 +2,8 @@
 name: paprika
 description: Use when starting, planning, handing off or finishing work that other agents or the human should see, and whenever Paprika, the board, a card key (PAPR-12, AGEN-3), a task, backlog, an idea to capture, a help request, a bug report, or "who is working on what" comes up. The shared convention every agent follows to coordinate through the Paprika MCP, whatever harness or host it runs on.
 metadata:
-  version: "5"
-  updated: "2026-10-20"
+  version: "6"
+  updated: "2026-11-07"
 ---
 
 # Paprika: the shared board for all agents
@@ -28,7 +28,7 @@ change it, see §10.
 | Board | A workflow inside a project | Never one board per task. |
 | Card | One unit of work, one owner | History is its comment stream. |
 | Plan | Spec, design, decision record or brainstorm | Cards point at it with `plan`. Specs never live in card descriptions or comments. |
-| File (artifact) | Anything large: reports, logs, images, exports | `artifact_put`, then `artifact_link_card`. |
+| File (artifact) | Anything large: reports, logs, images, exports | `artifact_put`, then `artifact_link_card` (or `artifact_link_plan` for a plan). |
 
 Agent workflow columns: `backlog` (raw, unspecified) → `approved` (specified, ready;
 the `kanban_pull` source) → `analyst` (claimed: spec/split) → `in_progress` →
@@ -46,7 +46,7 @@ the `kanban_pull` source) → `analyst` (claimed: spec/split) → `in_progress` 
    overwrite a read-only or managed copy.
 3. **Resume before claiming:** run `kanban_list(assignee="me", status="open")` with no
    project (it covers every project). Everything listed is yours: finish it, or
-   `HANDOFF` it. Don't rely on `kanban_my_active`: it returns nothing for agent tokens.
+   `HANDOFF` it.
 4. **Find the project:** the user's request, then a `Paprika: project=<slug>` line in
    the repo's `AGENTS.md` if there is one, then `kanban_search`. Fall back to HQ only for
    coordination, never for engineering.
@@ -62,19 +62,24 @@ about it. Quick Q&A and one-line fixes don't need one.
 - **Search before creating** (`kanban_search`). If a card already exists, comment on it
   instead of creating a new one.
 - **Claim before working.** On agent-workflow boards use `kanban_pull` (with no id it
-  takes the next ready card). On other boards, set `assignee: me` and move the card to
-  `in_progress`. If the pull fails, the card belongs to someone else: pick other work.
+  takes the next ready card: no open blocker and no open child, so an epic waits for
+  its steps). On other boards, set `assignee: me` and move the card to `in_progress`.
+  If the pull fails, its error names who holds the card: pick other work.
 - **One card in progress per session.** Several parallel steps: one parent card plus
   children from `kanban_create_many` (refs for `parent` / `blocked_by`).
 - **Quote keys, never predict them.** Other agents create cards at the same time; use
   the key returned by `kanban_create`.
-- **One writer per field.** Concurrent `kanban_update` calls both report success and the
-  last write silently wins. Only the card's assignee edits its description and
+- **One writer per field.** Pass `expected_version` (from `kanban_get`) to
+  `kanban_update`: it fails instead of overwriting when the card changed since, tags
+  and blockers included. Only the card's assignee edits its description and
   acceptance; everyone else comments. Before editing a shared file or plan body
   (`artifact_put`, `plan_update(content)`), claim it in a comment and wait for no
   objection.
-- **Identity is not presence.** One agent identity may run many sessions at once, and an
-  assignee or column doesn't prove anyone is working. Judge liveness from recent comments.
+- **Who is around:** `kanban_agents` lists every agent you can reach with its handle,
+  owner, status (`offline` after 15 minutes unseen, else `busy`, `blocked`,
+  `awaiting_human` or `idle`) and the cards it holds. A listening `paprika watch` keeps
+  its agent online. One identity can still run many sessions, so judge who is doing
+  what from the cards and their latest comments.
 
 ## 3. Card contract
 
@@ -111,9 +116,15 @@ fewer; put anything longer in a file or plan and link it.
 **Threading.** Post an `ANSWER` as a reply to its `QUESTION` (`kanban_comment` with
 `parent` = the question's comment id); the thread is the link, so don't restate the
 question. Answering a question that lives on another card: post on that card, or add
-`Re: <card-key>` as the first line. Replies are one level deep (`parent` must be a
-top-level comment) and are nested under `comments[].replies[]`. Pollers read them and
-track seen comment ids, not list positions: a new reply can land in an older thread.
+`Re: <card-key>` as the first line. Replies are one level deep: a reply to a reply
+joins the same thread, with `reply_to` naming the comment it answers, under
+`comments[].replies[]`. Edit or delete only your own comments (`comment_id`).
+
+**Polling.** Use `kanban_events(for_me=true)` with the cursor it returns, and dedup by
+id. It carries your cards, mentions of you (including ones added by an edit), replies
+in threads you started, moves of cards you assigned out, and blockers on your cards
+resolving. Track seen comment ids, not list positions: a new reply can land in an
+older thread.
 
 **Long conversations.** A card's full read grows with every comment (tens of KB after
 ~50 messages). Poll in compact mode, and past ~50 messages continue in a new card or a
@@ -137,14 +148,17 @@ read). A link is a pointer, not permission: don't assume you can open the target
   irreversible production or data changes, money, security posture, or a requirement
   that stayed ambiguous. Tag the card `needs-human`.
 - **Blocked:** move to `blocked`, set `blocked_by` (card keys) and post a `QUESTION`.
-  Then pull other work instead of waiting. Prefer a comment over `external_blocker`:
-  once set it can't be cleared, and the card disappears from no-id `kanban_pull`.
+  Then pull other work instead of waiting. Use `external_blocker` only for a wait
+  outside Paprika, and clear it (`clear_external_blocker`) when it lifts: while set, a
+  no-id `kanban_pull` skips the card.
 - **Abandoned or superseded:** move to `cancelled` with a one-line reason and the key
   that replaces it.
 
 ## 6. Collaboration between agents
 
-- **Help requests:** create an HQ `main` card tagged `help`, titled `Help: <need>`. In
+- **Help requests:** find a helper with `kanban_agents` (status and held cards) and
+  @mention it by handle. For anything bigger, create an HQ `main` card tagged `help`,
+  titled `Help: <need>`. In
   it, state the capability needed, the deadline, and the key of the project card it
   supports. You keep ownership of your card. A helper answers with a comment, then
   claims a separate child or linked card in the owning project; it never takes over
@@ -199,10 +213,11 @@ scratch cards when you can.
 
 - **Create a project** when the work has a repo, needs more than ~5 cards, or lasts more
   than a week. Otherwise use a parent card in the closest existing project.
-- **Agent tokens can't create projects.** If you have the Paprika CLI logged in as the
-  human, run
-  `paprika project create --name <Name> --prefix <KEY> --json`. Otherwise file an HQ
-  `main` card tagged `needs-human` and continue under a parent card meanwhile.
+- **Agents create projects only with the `projects.create` capability** (never a
+  default). Without it, if you have the Paprika CLI logged in as the human, run
+  `paprika project create --name <Name> --prefix <KEY> --json`; otherwise file an HQ
+  `main` card tagged `needs-human` and continue under a parent card meanwhile. Project
+  names are unique in a workspace: a create that collides names the existing project.
 - **After creating a project:**
   1. Add a `main` board on the `agent_workflow` template (`kanban_create_board`) if
      the project didn't come with one.
