@@ -4,9 +4,6 @@
   pkgs,
   ...
 }: let
-  # Subdirectory names of a path (one per skill)
-  dirsIn = d: builtins.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir d));
-
   # Single global instructions file (AGENTS.md standard), linked under each
   # harness's native filename: CLAUDE.md, AGENTS.md, GEMINI.md
   agentsMd = pkgs.writeText "AGENTS.md" (lib.concatMapStringsSep "\n" builtins.readFile [
@@ -14,19 +11,12 @@
     ./instructions/rtk.md
   ]);
 
-  # Portable Agent Skills (agentskills.io spec)
-  skillsRoot = ./skills;
-  portableSkills = dirsIn skillsRoot;
-
-  # One home.file entry per skill so harness-written/third-party skills
-  # (npx skills, claude.ai synced/) can live alongside in the same dir
-  mkSkills = prefix: root: names:
-    lib.listToAttrs (map (n:
-      lib.nameValuePair "${prefix}/${n}" {
-        source = root + "/${n}";
-        recursive = true;
-      })
-    names);
+  # Agent Skills (agentskills.io spec) rendered per harness dir
+  skills = import ./skills.nix {
+    inherit lib;
+    home = config.home.homeDirectory;
+    link = config.lib.file.mkOutOfStoreSymlink;
+  };
 
   # MCP servers rendered per harness: mcp.<harness>.<server>
   mcp = import ./mcp.nix {
@@ -43,18 +33,26 @@
   };
 
   # Activation snippet: set top-level `key` of ~/`file` (json|toml) to `value`.
+  # merge keeps entries nix never wrote; own drops them (nix is the only source).
   # The store only ever holds "$VAR" placeholders. A failure warns instead of
   # aborting the rest of the activation (HM runs it under `set -e`).
-  merge = fmt: file: key: value: let
+  mergeWith = mode: fmt: file: key: value: let
     desired = pkgs.writeText "ai-merge-${key}.json" (builtins.toJSON value);
   in ''
-    ${aiMerge}/bin/ai-merge ${fmt} "$HOME/${file}" '${key}' ${desired} \
+    ${aiMerge}/bin/ai-merge ${fmt} "$HOME/${file}" '${key}' ${desired} ${mode} \
       || echo "warning: ai-merge failed for ~/${file} .${key}" >&2
   '';
+  merge = mergeWith "merge";
+  own = mergeWith "own";
 in {
-  _module.args.ai = {inherit dirsIn agentsMd skillsRoot portableSkills mkSkills mcp merge;};
+  _module.args.ai = {inherit agentsMd skills mcp merge own;};
 
-  # ~/.agents/skills is read natively by Codex, Gemini CLI, OpenCode and Grok.
-  # Claude Code does not scan it; the claude module mirrors these into ~/.claude/skills.
-  home.file = mkSkills ".agents/skills" skillsRoot portableSkills;
+  # npx skills writes its global lock through this link: the repo file is the
+  # inventory of npx-installed skills (git shows every add/remove/update)
+  home.file =
+    skills.files
+    // {
+      ".agents/.skill-lock.json".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/modules/ai/shared/skills/npx-skills.lock.json";
+    };
 }

@@ -27,6 +27,7 @@
     chrome-devtools = {
       command = "${brew}/npx";
       args = ["-y" "chrome-devtools-mcp@latest"];
+      only = ["opencode"];
     };
 
     # Situational servers: opt-in per harness
@@ -34,7 +35,7 @@
       command = "${brew}/npx";
       args = ["@playwright/mcp@latest" "--browser" "chromium" "--isolated"];
       env.PLAYWRIGHT_BROWSERS_PATH = "${home}/.cache/ms-playwright";
-      only = ["claude"]; # browser installed by ../claude
+      only = ["opencode"]; # browser installed by ../claude
     };
     burp = {
       command = "/run/current-system/sw/bin/java";

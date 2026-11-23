@@ -1,9 +1,56 @@
-## graphify
+# AGENTS.md
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+nix-darwin + standalone Home Manager flake for one Mac (aarch64-darwin). Layout,
+package policy and theming are in README.md; this file covers what you need to
+change things safely.
 
-Rules:
-- ALWAYS read graphify-out/GRAPH_REPORT.md before reading any source files, running grep/glob searches, or answering codebase questions. The graph is your primary map of the codebase.
-- IF graphify-out/wiki/index.md EXISTS, navigate it instead of reading raw files
-- For cross-module "how does X relate to Y" questions, prefer `graphify query "<question>"`, `graphify path "<A>" "<B>"`, or `graphify explain "<concept>"` over grep — these traverse the graph's EXTRACTED + INFERRED edges instead of scanning files
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+## Build and verify
+
+- Flakes only see git-tracked files: `git add` (or `git add -N`) new files before building.
+- User config: `home-manager build --flake .#alevsk`; dry-run the activation with
+  `home-manager switch --flake .#alevsk -n`.
+- System config: `darwin-rebuild build --flake .#cloud`.
+- Format with `make fmt` (alejandra); `make check` runs fmt-check and `nix flake check`.
+- Build or dry-run to verify, then leave `home-manager switch` and
+  `sudo darwin-rebuild switch` to the user unless asked.
+
+## Conventions
+
+- Keep package lists alphabetized (`modules/system/packages.nix`, brews and casks in
+  `modules/system/homebrew.nix`). Nix for CLI tools, Homebrew for GUI apps.
+- Tools in neither nixpkgs nor brew: a `setup/install-<tool>.sh` next to the module, run
+  from `home.activation` with `$DRY_RUN_CMD` (see `modules/ai/paprika`).
+- Secrets live in `~/nix/.env` (template: `.env.example`), never in nix files or the store.
+- Commits use conventional style: `feat(ai): ...`, `chore: ...`, `refactor: ...`.
+
+## Activation gotchas
+
+- All `home.activation` snippets run in one shell. Never `export` at the top level of a
+  snippet; wrap it in `( ... )`. A leaked `/usr/bin` ahead of Home Manager's PATH makes
+  linkGeneration call BSD `find` and the whole switch fails.
+- Honor dry runs: prefix commands with `$DRY_RUN_CMD`, or check `[[ -v DRY_RUN ]]`.
+- The userland is BSD (`sed -i ''`, no `find -printf`); inside activation, prefer
+  nix-provided tools.
+
+## AI harnesses (modules/ai)
+
+Claude Code, Codex, Gemini CLI, Antigravity (agy CLI and apps), Grok and OpenCode share
+one setup, wired in `modules/ai/shared/default.nix`:
+
+- **Global instructions:** `shared/instructions/persona.md` + `rtk.md` become one file,
+  linked under each harness's own name (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`,
+  `~/.gemini/GEMINI.md`, `~/.grok/AGENTS.md`, `~/.config/opencode/AGENTS.md`).
+- **MCP:** `shared/mcp.nix` is the only source. `only = [...]` picks harnesses
+  (Antigravity follows `gemini`); `"$VAR"` is filled from `.env` at activation and
+  `"@HARNESS@"` becomes the harness name.
+- **Harness config files are harness-owned:** never symlink them. Set keys from the
+  harness module with `ai.merge` (keeps entries nix never wrote) or `ai.own` (nix is
+  the only source; used for every MCP list). Semantics are in `shared/merge.sh`. Edits
+  made by hand to an `ai.own` key are lost on the next switch.
+- **Skills:** `shared/skills.nix` deploys in-repo skills (`shared/skills/<name>/`) and
+  the user's own skill repos (`link =`, live symlinks). Third-party skills use their
+  upstream installer, normally `npx skills add <repo> -g -y -a claude-code codex`
+  (`codex` puts the copy in `~/.agents/skills`, which the other harnesses read). npx's
+  lock file is linked to `shared/skills/npx-skills.lock.json`, the inventory: commit its
+  diff, and don't turn third-party skills into nix entries.
+- Every skill and default-on MCP server costs context in every session: keep both sets lean.

@@ -23,7 +23,9 @@
         mcps = false; # own [mcp_servers] below, not Claude's
       };
     })
-    (ai.merge "toml" ".grok/config.toml" "mcp_servers" ai.mcp.grok)
+    (ai.own "toml" ".grok/config.toml" "mcp_servers" ai.mcp.grok)
+    # No plugins: superpowers is OpenCode-only
+    (ai.merge "toml" ".grok/config.toml" "plugins" {enabled = [];})
     # The grok-build cask owns the binary (first on PATH): upgrade with
     # `brew upgrade --cask grok-build`. Stop the self-updater refreshing an
     # unused ~/.grok/bin copy that /opt/homebrew/bin/grok shadows anyway.

@@ -101,6 +101,7 @@ in {
     ./modules/development/python.nix
     ./modules/editor/neovim.nix
     ./modules/git/git.nix
+    ./modules/multiplexer/herdr-core.nix
     ./modules/multiplexer/tmux.nix
     ./modules/shell/zsh.nix
     ./modules/shell/starship.nix
@@ -151,6 +152,10 @@ in {
   # Add custom development binaries to PATH
   home.sessionPath = [
     "${config.home.homeDirectory}/Development/rbac-scope/bin"
+    # Homebrew is normally added via ~/.zprofile (login shells only); add it
+    # here so non-interactive SSH sessions (e.g. herdr mobile) find brew binaries.
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
   ];
 
   # This value determines the Home Manager release that your configuration is
