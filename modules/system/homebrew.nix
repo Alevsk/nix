@@ -14,6 +14,7 @@
       "cliclick"
       "cloud-provider-kind"
       "cocoapods"
+      "composiohq/tap/composio"
       "dive"
       "doctl"
       "duckdb"
