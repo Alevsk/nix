@@ -9,9 +9,6 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    stylix.url = "github:nix-community/stylix";
-    stylix.inputs.nixpkgs.follows = "nixpkgs";
-
     nix-colors.url = "github:misterio77/nix-colors";
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
@@ -24,27 +21,6 @@
     # ENV.fetch("HOMEBREW_ORIGINAL_BREW_FILE") which crashes with KeyError when the
     # nix-patched brew version is older than the system brew.
     nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.6";
-    # Optional: Declarative tap management
-    homebrew-core = {
-      url = "github:homebrew/homebrew-core";
-      flake = false;
-    };
-    homebrew-cask = {
-      url = "github:homebrew/homebrew-cask";
-      flake = false;
-    };
-    homebrew-typewhisper = {
-      url = "github:typewhisper/homebrew-tap";
-      flake = false;
-    };
-    gentleman-programming-tap = {
-      url = "github:gentleman-programming/homebrew-tap";
-      flake = false;
-    };
-    higgsfield-ai-tap = {
-      url = "github:higgsfield-ai/homebrew-tap";
-      flake = false;
-    };
   };
 
   outputs = inputs @ {
@@ -52,14 +28,8 @@
     nix-darwin,
     nixpkgs,
     home-manager,
-    stylix,
     nix-colors,
     nix-homebrew,
-    homebrew-core,
-    homebrew-cask,
-    homebrew-typewhisper,
-    gentleman-programming-tap,
-    higgsfield-ai-tap,
     ...
   }: let
     username = "alevsk";
@@ -71,17 +41,6 @@
       inherit system;
       modules = [
         ./darwin-configuration.nix
-
-        # Overlay: fix ast-grep build (test_scan_invalid_rule_id fails in sandbox)
-        {
-          nixpkgs.overlays = [
-            (final: prev: {
-              ast-grep = prev.ast-grep.overrideAttrs (old: {
-                doCheck = false;
-              });
-            })
-          ];
-        }
 
         # Homebrew integration
         nix-homebrew.darwinModules.nix-homebrew
@@ -123,7 +82,6 @@
     homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.${system};
       modules = [
-        stylix.homeModules.stylix
         nix-colors.homeManagerModules.default
         ./home.nix
       ];
@@ -131,6 +89,12 @@
     };
 
     darwinPackages = self.darwinConfigurations."cloud".pkgs;
+
+    # Evaluate and build both configs via `nix flake check` (no sudo)
+    checks.${system} = {
+      home = self.homeConfigurations.${username}.activationPackage;
+      darwin = self.darwinConfigurations."cloud".system;
+    };
 
     # Developer shell with formatting tools
     devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShell {

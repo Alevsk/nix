@@ -1,5 +1,5 @@
 # vim:ft=conf
-# Nerd Font icons for lf. Requires MesloLGS Nerd Font (see stylix/alacritty).
+# Nerd Font icons for lf. Requires MesloLGS Nerd Font (see fonts/alacritty).
 
 # file types (matching order)
 ln  

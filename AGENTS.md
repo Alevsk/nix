@@ -10,7 +10,14 @@ change things safely.
 - User config: `home-manager build --flake .#alevsk`; dry-run the activation with
   `home-manager switch --flake .#alevsk -n`.
 - System config: `darwin-rebuild build --flake .#cloud`.
-- Format with `make fmt` (alejandra); `make check` runs fmt-check and `nix flake check`.
+- Format with `make fmt` (alejandra); `make check` runs fmt-check and `nix flake check`
+  (evaluates and builds both `home` and `darwin` without `sudo`).
+- Sudo-free debugging: `make dry-run` (builds `./result-home` + `./result-system`,
+  diffs closures, dry-runs HM activation), `make diff-activate` (diffs root darwin
+  activation script), `make brew-check` (checks Homebrew without `sudo`).
+- Switch logs (`rebuild-*`, `nix-upgrade`) are teed to
+  `~/.local/state/nix-rebuild/last.log` so root-activation failures can be inspected
+  without re-running `sudo`.
 - Build or dry-run to verify, then leave `home-manager switch` and
   `sudo darwin-rebuild switch` to the user unless asked.
 

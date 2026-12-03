@@ -8,7 +8,7 @@ Declarative macOS setup using Nix Darwin + Home Manager with integrated theming.
 
 ```
 ~/nix/
-├── flake.nix                  # Flake with nix-darwin, home-manager, stylix, nix-homebrew
+├── flake.nix                  # Flake with nix-darwin, home-manager, nix-colors, nix-homebrew
 ├── darwin-configuration.nix   # Host-level config (imports modules/system/default.nix)
 ├── home.nix                   # User-level config (Home Manager)
 ├── modules/                   # Modular configs
@@ -101,7 +101,7 @@ Declarative macOS setup using Nix Darwin + Home Manager with integrated theming.
   - `promptStyle = "lean";`         # lean, classic, rainbow
   - `autoStartTmux = false;`         # auto-start tmux on new terminals
 - Apply theme changes: `home-manager switch --flake ~/nix#alevsk`
-- Integration: Stylix + nix-colors propagate colors to Zsh, tmux, fzf, Neovim, Alacritty.
+- Integration: `nix-colors` (`config.colorScheme.palette`) propagates base16 colors to Zsh, Starship, tmux, fzf, lf, and Alacritty; Neovim loads matching theme plugins.
 
 ## 🔧 Module Locations
 
@@ -125,5 +125,4 @@ Declarative macOS setup using Nix Darwin + Home Manager with integrated theming.
 - Nix packages: https://search.nixos.org/
 - nix-darwin: https://github.com/LnL7/nix-darwin
 - Home Manager: https://github.com/nix-community/home-manager
-- Stylix: https://github.com/nix-community/stylix
 - nix-colors: https://github.com/Misterio77/nix-colors

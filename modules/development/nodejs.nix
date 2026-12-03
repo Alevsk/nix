@@ -1,18 +1,16 @@
 {
   pkgs,
   lib,
-  config,
   ...
 }: {
   home.packages = with pkgs; [
-    nodejs_22
+    nodejs
     yarn
     pnpm
     bun
     typescript
     prettier
     eslint_d
-    playwright-test
   ];
 
   home.sessionVariables = {
@@ -26,11 +24,11 @@
     "$HOME/.bun/bin"
   ];
 
-  # Auto-install tools not available in nixpkgs (browsers, global npm packages)
+  # Auto-install global tools not available in nixpkgs
   home.activation.installNodePackages = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    export PATH="${lib.makeBinPath (with pkgs; [nodejs_22 bun playwright-test gawk gnugrep])}:$PATH"
-    export NIX_STATE_HOME="${config.xdg.stateHome}"
-    $DRY_RUN_CMD ${./setup/install-playwright.sh}
-    $DRY_RUN_CMD ${./setup/install-npm-tools.sh}
+    (
+      export PATH="$HOME/.bun/bin:${lib.makeBinPath (with pkgs; [nodejs bun gawk gnugrep])}:$PATH"
+      $DRY_RUN_CMD ${./setup/install-npm-tools.sh}
+    )
   '';
 }

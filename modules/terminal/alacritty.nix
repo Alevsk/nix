@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  c = base: "#${config.lib.stylix.colors.${base}}";
+  c = base: "#${config.colorScheme.palette.${base}}";
 in {
   # Alacritty is installed via Homebrew cask (see modules/system/homebrew.nix).
   # Nix only manages the configuration file.
@@ -82,7 +82,7 @@ in {
       save_to_clipboard = true;
     };
 
-    # Theme colors from Stylix (base16)
+    # Theme colors from nix-colors (base16)
     colors = {
       primary = {
         foreground = c "base05";

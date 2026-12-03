@@ -4,8 +4,8 @@
   lib,
   ...
 }: let
-  # Stylix/base16 palette → 24-bit SGR fragments so lf tracks switch-theme.
-  colors = config.lib.stylix.colors;
+  # nix-colors/base16 palette → 24-bit SGR fragments so lf tracks switch-theme.
+  colors = config.colorScheme.palette;
   hexToRgb = hex: let
     toDec = h: (builtins.fromTOML "n = 0x${h}").n;
     r = toDec (builtins.substring 0 2 hex);
@@ -74,7 +74,7 @@ in {
 
   xdg.configFile."lf/icons".source = ./icons;
   xdg.configFile."lf/colors".text = ''
-    # 24-bit file colors from the active Stylix scheme
+    # 24-bit file colors from the active nix-colors scheme
     ln      01;${fg "base0C"}
     or      01;${fg "base08"}
     tw      ${fg "base0D"}

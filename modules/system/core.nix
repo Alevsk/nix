@@ -17,6 +17,12 @@
     zsh.enable = true; # default shell on macOS
   };
 
+  # Touch ID for sudo (reattach enables it inside tmux sessions)
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    reattach = true;
+  };
+
   # terminal
   environment.extraOutputsToInstall = ["terminfo"];
 

@@ -73,57 +73,57 @@
     # --- Apple Logo and Hostname ---
     # We use #h for the short hostname. Use #H for the full one.
     # The icon  is the Apple logo in most Nerd Fonts.
-    "#[fg=#${config.lib.stylix.colors.base0E},bold] " # Apple Logo
-    "#[fg=#${config.lib.stylix.colors.base06}]#h " # Hostname
-    "#[fg=#${config.lib.stylix.colors.base03}]│ " # Separator
+    "#[fg=#${config.colorScheme.palette.base0E},bold] " # Apple Logo
+    "#[fg=#${config.colorScheme.palette.base06}]#h " # Hostname
+    "#[fg=#${config.colorScheme.palette.base03}]│ " # Separator
 
     # --- Session Name ---
     # The 󰣇 icon is a nice symbol for tmux itself.
-    "#[fg=#${config.lib.stylix.colors.base0D},bold]󰣇 " # Session Icon
-    "#[fg=#${config.lib.stylix.colors.base06}]#S " # Session Name
-    "#[fg=#${config.lib.stylix.colors.base03}]│ " # Separator
+    "#[fg=#${config.colorScheme.palette.base0D},bold]󰣇 " # Session Icon
+    "#[fg=#${config.colorScheme.palette.base06}]#S " # Session Name
+    "#[fg=#${config.colorScheme.palette.base03}]│ " # Separator
 
     # --- Window and Pane Counts ---
-    "#[fg=#${config.lib.stylix.colors.base0A}] " # Window Icon
-    "#[fg=#${config.lib.stylix.colors.base06}]#{session_windows} " # Window count
-    "#[fg=#${config.lib.stylix.colors.base03}]• " # Dot Separator
-    "#[fg=#${config.lib.stylix.colors.base0C}] " # Pane Icon
-    "#[fg=#${config.lib.stylix.colors.base06}]#{window_panes} " # Pane count
-    "#[fg=#${config.lib.stylix.colors.base03}]• " # Dot Separator
+    "#[fg=#${config.colorScheme.palette.base0A}] " # Window Icon
+    "#[fg=#${config.colorScheme.palette.base06}]#{session_windows} " # Window count
+    "#[fg=#${config.colorScheme.palette.base03}]• " # Dot Separator
+    "#[fg=#${config.colorScheme.palette.base0C}] " # Pane Icon
+    "#[fg=#${config.colorScheme.palette.base06}]#{window_panes} " # Pane count
+    "#[fg=#${config.colorScheme.palette.base03}]• " # Dot Separator
 
     # --- Current Working Directory ---
-    "#[fg=#${config.lib.stylix.colors.base0B}] " # Folder Icon
-    "#[fg=#${config.lib.stylix.colors.base06}]#{b:pane_current_path} " # Current path (basename only)
-    "#[fg=#${config.lib.stylix.colors.base03}]│ " # Separator
+    "#[fg=#${config.colorScheme.palette.base0B}] " # Folder Icon
+    "#[fg=#${config.colorScheme.palette.base06}]#{b:pane_current_path} " # Current path (basename only)
+    "#[fg=#${config.colorScheme.palette.base03}]│ " # Separator
   ];
 
   # Combine all parts of the status-right string
   statusRightString = pkgs.lib.strings.concatStrings [
-    "#{?client_prefix,#[fg=#${config.lib.stylix.colors.base0E}]⌨ #[fg=#${config.lib.stylix.colors.base03}]│ ,}"
-    "#{?window_zoomed_flag,#[fg=#${config.lib.stylix.colors.base0E}] Z #[fg=#${config.lib.stylix.colors.base03}]│ ,}"
-    "#{?pane_in_mode,#[fg=#${config.lib.stylix.colors.base0E}]󰆐 COPY #[fg=#${config.lib.stylix.colors.base03}]│ ,}"
-    "#{?pane_synchronized,#[fg=#${config.lib.stylix.colors.base0E}]󰒡 SYNC #[fg=#${config.lib.stylix.colors.base03}]│ ,}"
-    "#[fg=#${config.lib.stylix.colors.base0A}]󰍛 #[fg=#${config.lib.stylix.colors.base06}]#(${tmux-cpu-script}/bin/tmux-cpu) "
-    "#[fg=#${config.lib.stylix.colors.base03}]│ "
-    "#[fg=#${config.lib.stylix.colors.base0D}]󰍛 #[fg=#${config.lib.stylix.colors.base06}]#(${tmux-mem-script}/bin/tmux-mem) "
-    "#[fg=#${config.lib.stylix.colors.base03}]│ "
-    "#[fg=#${config.lib.stylix.colors.base0B}]#(${tmux-batt-script}/bin/tmux-batt) "
-    "#[fg=#${config.lib.stylix.colors.base03}]│ "
-    "#[fg=#${config.lib.stylix.colors.base0B}]󰍛 #[fg=#${config.lib.stylix.colors.base06}]#(${tmux-ip-script}/bin/tmux-ip) "
-    "#[fg=#${config.lib.stylix.colors.base03}]│ "
-    "#[fg=#${config.lib.stylix.colors.base0B}]󰓢 #[fg=#${config.lib.stylix.colors.base06}]#{pane_current_command}"
-    "#{?#{==:#{pane_current_command},ssh}, #[fg=#${config.lib.stylix.colors.base0D}]󰣀 SSH,}  "
+    "#{?client_prefix,#[fg=#${config.colorScheme.palette.base0E}]⌨ #[fg=#${config.colorScheme.palette.base03}]│ ,}"
+    "#{?window_zoomed_flag,#[fg=#${config.colorScheme.palette.base0E}] Z #[fg=#${config.colorScheme.palette.base03}]│ ,}"
+    "#{?pane_in_mode,#[fg=#${config.colorScheme.palette.base0E}]󰆐 COPY #[fg=#${config.colorScheme.palette.base03}]│ ,}"
+    "#{?pane_synchronized,#[fg=#${config.colorScheme.palette.base0E}]󰒡 SYNC #[fg=#${config.colorScheme.palette.base03}]│ ,}"
+    "#[fg=#${config.colorScheme.palette.base0A}]󰍛 #[fg=#${config.colorScheme.palette.base06}]#(${tmux-cpu-script}/bin/tmux-cpu) "
+    "#[fg=#${config.colorScheme.palette.base03}]│ "
+    "#[fg=#${config.colorScheme.palette.base0D}]󰍛 #[fg=#${config.colorScheme.palette.base06}]#(${tmux-mem-script}/bin/tmux-mem) "
+    "#[fg=#${config.colorScheme.palette.base03}]│ "
+    "#[fg=#${config.colorScheme.palette.base0B}]#(${tmux-batt-script}/bin/tmux-batt) "
+    "#[fg=#${config.colorScheme.palette.base03}]│ "
+    "#[fg=#${config.colorScheme.palette.base0B}]󰍛 #[fg=#${config.colorScheme.palette.base06}]#(${tmux-ip-script}/bin/tmux-ip) "
+    "#[fg=#${config.colorScheme.palette.base03}]│ "
+    "#[fg=#${config.colorScheme.palette.base0B}]󰓢 #[fg=#${config.colorScheme.palette.base06}]#{pane_current_command}"
+    "#{?#{==:#{pane_current_command},ssh}, #[fg=#${config.colorScheme.palette.base0D}]󰣀 SSH,}  "
   ];
 
   # Format for the currently active window.
   # Underlines the index for a clean, integrated look.
   windowCurrentFormat = pkgs.lib.strings.concatStrings [
-    "#[fg=#${config.lib.stylix.colors.base0D},bold,underline] #I "
+    "#[fg=#${config.colorScheme.palette.base0D},bold,underline] #I "
   ];
 
   # Format for inactive windows (no change needed).
   windowFormat = pkgs.lib.strings.concatStrings [
-    "#[fg=#${config.lib.stylix.colors.base04}] #I "
+    "#[fg=#${config.colorScheme.palette.base04}] #I "
   ];
 in {
   programs.tmux = {
@@ -179,23 +179,23 @@ in {
       set -g status-keys vi
       set -g mode-keys vi
 
-      # Status bar styling using Stylix colors
-      set -g status-style "bg=#${config.lib.stylix.colors.base00},fg=#${config.lib.stylix.colors.base05}"
-      set -g message-style "bg=#${config.lib.stylix.colors.base02},fg=#${config.lib.stylix.colors.base05}"
-      set -g message-command-style "bg=#${config.lib.stylix.colors.base02},fg=#${config.lib.stylix.colors.base05}"
-      set -g mode-style "bg=#${config.lib.stylix.colors.base0D},fg=#${config.lib.stylix.colors.base00}"
+      # Status bar styling using nix-colors palette
+      set -g status-style "bg=#${config.colorScheme.palette.base00},fg=#${config.colorScheme.palette.base05}"
+      set -g message-style "bg=#${config.colorScheme.palette.base02},fg=#${config.colorScheme.palette.base05}"
+      set -g message-command-style "bg=#${config.colorScheme.palette.base02},fg=#${config.colorScheme.palette.base05}"
+      set -g mode-style "bg=#${config.colorScheme.palette.base0D},fg=#${config.colorScheme.palette.base00}"
 
       # Pane borders (subtle) to avoid a hard line above status
-      set -g pane-border-style "fg=#${config.lib.stylix.colors.base01}"
-      set -g pane-active-border-style "fg=#${config.lib.stylix.colors.base02}"
+      set -g pane-border-style "fg=#${config.colorScheme.palette.base01}"
+      set -g pane-active-border-style "fg=#${config.colorScheme.palette.base02}"
 
       # Window list styling and formats
       # set -g window-status-separator "  "
-      # set -g window-status-style "bg=default,fg=#${config.lib.stylix.colors.base05}"
-      # set -g window-status-activity-style "bg=default,fg=#${config.lib.stylix.colors.base07}"
-      # set -g window-status-format " #[fg=#${config.lib.stylix.colors.base04}]#I #[fg=#${config.lib.stylix.colors.base06}]#W "
-      # set -g window-status-current-style "bg=default,fg=#${config.lib.stylix.colors.base0D},bold"
-      # set -g window-status-current-format " #[fg=#${config.lib.stylix.colors.base0D}] #[fg=#${config.lib.stylix.colors.base07},bold]#I #[fg=#${config.lib.stylix.colors.base07},bold]#W #[nobold]"
+      # set -g window-status-style "bg=default,fg=#${config.colorScheme.palette.base05}"
+      # set -g window-status-activity-style "bg=default,fg=#${config.colorScheme.palette.base07}"
+      # set -g window-status-format " #[fg=#${config.colorScheme.palette.base04}]#I #[fg=#${config.colorScheme.palette.base06}]#W "
+      # set -g window-status-current-style "bg=default,fg=#${config.colorScheme.palette.base0D},bold"
+      # set -g window-status-current-format " #[fg=#${config.colorScheme.palette.base0D}] #[fg=#${config.colorScheme.palette.base07},bold]#I #[fg=#${config.colorScheme.palette.base07},bold]#W #[nobold]"
 
       # --- Window List Styling ---
 
@@ -204,10 +204,10 @@ in {
 
       # Style for windows with activity.
       # Makes the number bold and gives it a notification color.
-      set -g window-status-activity-style "fg=#${config.lib.stylix.colors.base0A},bold"
+      set -g window-status-activity-style "fg=#${config.colorScheme.palette.base0A},bold"
 
       # Base style for all windows (inactive).
-      set -g window-status-style "fg=#${config.lib.stylix.colors.base05},bg=default"
+      set -g window-status-style "fg=#${config.colorScheme.palette.base05},bg=default"
 
       # Apply our ultra-minimalist formats.
       set -g window-status-format "${windowFormat}"

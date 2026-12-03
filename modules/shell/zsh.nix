@@ -77,7 +77,7 @@
 
           # Directory - muted, single folder
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base05}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base05}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
           typeset -g POWERLEVEL9K_DIR_SHOW_WRITABLE=false
@@ -87,10 +87,10 @@
 
           # Prompt char - subtle ›
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base04}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base04}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base04}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base04}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='› '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='› '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='› '
@@ -121,7 +121,7 @@
 
           # Directory - bold blue
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
           typeset -g POWERLEVEL9K_DIR_SHOW_WRITABLE=false
@@ -131,11 +131,11 @@
 
           # Git - magenta branch, orange status
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=""
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="*"
@@ -148,10 +148,10 @@
 
           # Prompt char - bold green ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -185,7 +185,7 @@
 
           # Directory - bold blue (Pure style)
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=none
           typeset -g POWERLEVEL9K_DIR_SHOW_WRITABLE=false
           typeset -g POWERLEVEL9K_DIR_PREFIX=""
@@ -193,11 +193,11 @@
 
           # Git - gray clean, yellow dirty (Pure style)
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base04}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base04}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=""
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON=""
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="*"
@@ -208,7 +208,7 @@
 
           # Execution time - yellow (Pure style)
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=5
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=""
@@ -216,10 +216,10 @@
 
           # Prompt char - magenta ❯ (Pure style)
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -253,7 +253,7 @@
 
           # Directory
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=3
           typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
@@ -262,11 +262,11 @@
 
           # Git - with  icon
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0B}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0B}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="!"
@@ -276,7 +276,7 @@
 
           # Virtualenv
           typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
           typeset -g POWERLEVEL9K_VIRTUALENV_LEFT_DELIMITER="("
           typeset -g POWERLEVEL9K_VIRTUALENV_RIGHT_DELIMITER=")"
@@ -285,7 +285,7 @@
 
           # Execution time
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base04}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base04}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=""
@@ -293,10 +293,10 @@
 
           # Prompt char - magenta ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -329,20 +329,20 @@
           typeset -g POWERLEVEL9K_RIGHT_PROMPT_LAST_SEGMENT_END_SYMBOL=$'\uE0B4'
 
           # Directory - blue
-          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.lib.stylix.colors.base0D}'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.colorScheme.palette.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=2
           typeset -g POWERLEVEL9K_DIR_PREFIX=" "
           typeset -g POWERLEVEL9K_DIR_SUFFIX=" "
 
           # Git - green
-          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.lib.stylix.colors.base0A}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.lib.stylix.colors.base09}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.colorScheme.palette.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.colorScheme.palette.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="!"
@@ -351,8 +351,8 @@
           typeset -g POWERLEVEL9K_VCS_SUFFIX=" "
 
           # Execution time
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.lib.stylix.colors.base02}'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base05}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.colorScheme.palette.base02}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base05}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=" "
@@ -360,10 +360,10 @@
 
           # Prompt char - green ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -396,20 +396,20 @@
           typeset -g POWERLEVEL9K_RIGHT_PROMPT_LAST_SEGMENT_END_SYMBOL=$'\uE0B4'
 
           # Directory - cyan pill
-          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.lib.stylix.colors.base0C}'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.colorScheme.palette.base0C}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=2
           typeset -g POWERLEVEL9K_DIR_PREFIX=" "
           typeset -g POWERLEVEL9K_DIR_SUFFIX=" "
 
           # Git - green pill
-          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.lib.stylix.colors.base0A}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.lib.stylix.colors.base09}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.colorScheme.palette.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.colorScheme.palette.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="!"
@@ -418,16 +418,16 @@
           typeset -g POWERLEVEL9K_VCS_SUFFIX=" "
 
           # Virtualenv - purple pill
-          typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
           typeset -g POWERLEVEL9K_VIRTUALENV_VISUAL_IDENTIFIER_EXPANSION=' '
           typeset -g POWERLEVEL9K_VIRTUALENV_PREFIX=" "
           typeset -g POWERLEVEL9K_VIRTUALENV_SUFFIX=" "
 
           # Execution time
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.lib.stylix.colors.base02}'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base05}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.colorScheme.palette.base02}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base05}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=" "
@@ -435,10 +435,10 @@
 
           # Prompt char - green ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -471,20 +471,20 @@
           typeset -g POWERLEVEL9K_RIGHT_PROMPT_LAST_SEGMENT_END_SYMBOL=""
 
           # Directory - blue
-          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.lib.stylix.colors.base0D}'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.colorScheme.palette.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=2
           typeset -g POWERLEVEL9K_DIR_PREFIX=" "
           typeset -g POWERLEVEL9K_DIR_SUFFIX=" "
 
           # Git - magenta
-          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.lib.stylix.colors.base0A}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.lib.stylix.colors.base09}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.colorScheme.palette.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.colorScheme.palette.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="!"
@@ -493,8 +493,8 @@
           typeset -g POWERLEVEL9K_VCS_SUFFIX=" "
 
           # Execution time
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.lib.stylix.colors.base03}'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base06}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.colorScheme.palette.base03}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base06}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=" "
@@ -502,10 +502,10 @@
 
           # Prompt char - magenta ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -538,29 +538,29 @@
           typeset -g POWERLEVEL9K_RIGHT_PROMPT_LAST_SEGMENT_END_SYMBOL=$'\uE0B4'
 
           # Context - magenta (first in rainbow)
-          typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%n'
-          typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_CONTEXT_PREFIX=" "
           typeset -g POWERLEVEL9K_CONTEXT_SUFFIX=" "
 
           # Directory - blue
-          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.lib.stylix.colors.base0D}'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_DIR_BACKGROUND='#${config.colorScheme.palette.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
           typeset -g POWERLEVEL9K_DIR_PREFIX=" "
           typeset -g POWERLEVEL9K_DIR_SUFFIX=" "
 
           # Git - green/cyan progression
-          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.lib.stylix.colors.base0C}'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base00}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#${config.colorScheme.palette.base0C}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base00}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="~"
@@ -569,8 +569,8 @@
           typeset -g POWERLEVEL9K_VCS_SUFFIX=" "
 
           # Execution time - orange
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.lib.stylix.colors.base09}'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base00}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#${config.colorScheme.palette.base09}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base00}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=" "
@@ -578,10 +578,10 @@
 
           # Prompt char - green ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -605,14 +605,14 @@
           # Clean separators - we'll use prefix/suffix for brackets
           typeset -g POWERLEVEL9K_LEFT_SEGMENT_SEPARATOR=""
           typeset -g POWERLEVEL9K_LEFT_SUBSEGMENT_SEPARATOR=""
-          typeset -g POWERLEVEL9K_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL="%F{#${config.lib.stylix.colors.base04}}[%f"
+          typeset -g POWERLEVEL9K_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL="%F{#${config.colorScheme.palette.base04}}[%f"
           typeset -g POWERLEVEL9K_LEFT_PROMPT_LAST_SEGMENT_END_SYMBOL=""
           typeset -g POWERLEVEL9K_LEFT_LEFT_WHITESPACE=""
           typeset -g POWERLEVEL9K_LEFT_RIGHT_WHITESPACE=""
 
           # Directory - cyan
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0C}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0C}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
           typeset -g POWERLEVEL9K_DIR_SHOW_WRITABLE=false
@@ -622,24 +622,24 @@
 
           # Git - colon separator, magenta branch
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=""
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="*"
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_ICON="?"
           typeset -g POWERLEVEL9K_VCS_PREFIX=":"
-          typeset -g POWERLEVEL9K_VCS_SUFFIX="%F{#${config.lib.stylix.colors.base04}}]%f "
+          typeset -g POWERLEVEL9K_VCS_SUFFIX="%F{#${config.colorScheme.palette.base04}}]%f "
           typeset -g POWERLEVEL9K_VCS_HIDE_TAGS=true
           typeset -g POWERLEVEL9K_VCS_GIT_HOOKS=()
           typeset -g POWERLEVEL9K_VCS_VISUAL_IDENTIFIER_EXPANSION=
 
           # Execution time - muted
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base04}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base04}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=1
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=1
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=""
@@ -647,10 +647,10 @@
 
           # Prompt char - cyan ▸
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0C}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0C}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0C}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0C}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='▸ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='▸ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='▸ '
@@ -673,9 +673,9 @@
           typeset -g POWERLEVEL9K_PROMPT_ADD_NEWLINE=true
 
           # Box drawing prefixes
-          typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX="%F{#${config.lib.stylix.colors.base04}}╭─%f "
-          typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_PREFIX="%F{#${config.lib.stylix.colors.base04}}╰─%f "
-          typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_PREFIX="%F{#${config.lib.stylix.colors.base04}}╰─%f "
+          typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX="%F{#${config.colorScheme.palette.base04}}╭─%f "
+          typeset -g POWERLEVEL9K_MULTILINE_NEWLINE_PROMPT_PREFIX="%F{#${config.colorScheme.palette.base04}}╰─%f "
+          typeset -g POWERLEVEL9K_MULTILINE_LAST_PROMPT_PREFIX="%F{#${config.colorScheme.palette.base04}}╰─%f "
           typeset -g POWERLEVEL9K_LEFT_SEGMENT_SEPARATOR=""
           typeset -g POWERLEVEL9K_LEFT_SUBSEGMENT_SEPARATOR=""
           typeset -g POWERLEVEL9K_LEFT_PROMPT_FIRST_SEGMENT_START_SYMBOL=""
@@ -683,7 +683,7 @@
 
           # Directory
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=3
           typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
@@ -692,41 +692,41 @@
 
           # Git - with "on" prefix
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0B}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0B}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="!"
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_ICON="?"
-          typeset -g POWERLEVEL9K_VCS_PREFIX=" %F{#${config.lib.stylix.colors.base04}}on%f"
+          typeset -g POWERLEVEL9K_VCS_PREFIX=" %F{#${config.colorScheme.palette.base04}}on%f"
           typeset -g POWERLEVEL9K_VCS_SUFFIX=""
 
           # Virtualenv - with "via" prefix
           typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
-          typeset -g POWERLEVEL9K_VIRTUALENV_PREFIX=" %F{#${config.lib.stylix.colors.base04}}via%f  "
+          typeset -g POWERLEVEL9K_VIRTUALENV_PREFIX=" %F{#${config.colorScheme.palette.base04}}via%f  "
           typeset -g POWERLEVEL9K_VIRTUALENV_SUFFIX=""
           typeset -g POWERLEVEL9K_VIRTUALENV_LEFT_DELIMITER=""
           typeset -g POWERLEVEL9K_VIRTUALENV_RIGHT_DELIMITER=""
 
           # Execution time - with "took" prefix
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base04}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base04}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX="%F{#${config.lib.stylix.colors.base04}}took%f "
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX="%F{#${config.colorScheme.palette.base04}}took%f "
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_SUFFIX=""
 
           # Prompt char - green ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -758,7 +758,7 @@
 
           # Directory
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=3
           typeset -g POWERLEVEL9K_DIR_PREFIX=""
@@ -766,11 +766,11 @@
 
           # Git
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="!"
@@ -780,14 +780,14 @@
 
           # Virtualenv
           typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.lib.stylix.colors.base0C}'
+          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.colorScheme.palette.base0C}'
           typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
           typeset -g POWERLEVEL9K_VIRTUALENV_PREFIX=""
           typeset -g POWERLEVEL9K_VIRTUALENV_SUFFIX=""
 
           # Execution time
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base04}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base04}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=""
@@ -795,24 +795,24 @@
 
           # Language versions
           typeset -g POWERLEVEL9K_NODE_VERSION_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_NODE_VERSION_FOREGROUND='#${config.lib.stylix.colors.base0B}'
+          typeset -g POWERLEVEL9K_NODE_VERSION_FOREGROUND='#${config.colorScheme.palette.base0B}'
           typeset -g POWERLEVEL9K_NODE_VERSION_VISUAL_IDENTIFIER_EXPANSION=' '
           typeset -g POWERLEVEL9K_NODE_VERSION_PREFIX=""
           typeset -g POWERLEVEL9K_NODE_VERSION_SUFFIX=""
           typeset -g POWERLEVEL9K_GO_VERSION_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_GO_VERSION_FOREGROUND='#${config.lib.stylix.colors.base0C}'
+          typeset -g POWERLEVEL9K_GO_VERSION_FOREGROUND='#${config.colorScheme.palette.base0C}'
           typeset -g POWERLEVEL9K_GO_VERSION_VISUAL_IDENTIFIER_EXPANSION=' '
           typeset -g POWERLEVEL9K_GO_VERSION_PREFIX=""
           typeset -g POWERLEVEL9K_GO_VERSION_SUFFIX=""
           typeset -g POWERLEVEL9K_RUST_VERSION_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_RUST_VERSION_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_RUST_VERSION_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_RUST_VERSION_VISUAL_IDENTIFIER_EXPANSION=' '
           typeset -g POWERLEVEL9K_RUST_VERSION_PREFIX=""
           typeset -g POWERLEVEL9K_RUST_VERSION_SUFFIX=""
 
           # Kubernetes
           typeset -g POWERLEVEL9K_KUBECONTEXT_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_KUBECONTEXT_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_KUBECONTEXT_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_KUBECONTEXT_VISUAL_IDENTIFIER_EXPANSION='☸'
           typeset -g POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND='kubectl|helm|kubens|kubectx|k9s|stern'
           typeset -g POWERLEVEL9K_KUBECONTEXT_SHORTEN_STRATEGY=truncate_to_last
@@ -821,10 +821,10 @@
 
           # Prompt char - λ (developer style)
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='λ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='λ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='λ '
@@ -855,10 +855,10 @@
 
           # Context - user@host
           typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#${config.lib.stylix.colors.base0B}'
+          typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#${config.colorScheme.palette.base0B}'
           typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%n@%m'
           typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_CONTEXT_ROOT_TEMPLATE='%n@%m'
           typeset -g POWERLEVEL9K_CONTEXT_PREFIX=""
           typeset -g POWERLEVEL9K_CONTEXT_SUFFIX=""
@@ -866,7 +866,7 @@
 
           # Directory - with colon prefix
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=3
           typeset -g POWERLEVEL9K_DIR_PREFIX=":"
@@ -875,11 +875,11 @@
 
           # Git - in parentheses
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=""
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="*"
@@ -892,10 +892,10 @@
 
           # Prompt char - classic $
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base05}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base05}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base05}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base05}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='$ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='$ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='$ '
@@ -927,7 +927,7 @@
 
           # Directory - cyan bold
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0C}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0C}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
           typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
@@ -936,49 +936,49 @@
 
           # Git - with "on" prefix
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="!"
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_ICON="?"
-          typeset -g POWERLEVEL9K_VCS_PREFIX="%F{#${config.lib.stylix.colors.base05}}on%f "
+          typeset -g POWERLEVEL9K_VCS_PREFIX="%F{#${config.colorScheme.palette.base05}}on%f "
           typeset -g POWERLEVEL9K_VCS_SUFFIX=" "
 
           # Language versions - with "via" prefix
           typeset -g POWERLEVEL9K_NODE_VERSION_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_NODE_VERSION_FOREGROUND='#${config.lib.stylix.colors.base0B}'
+          typeset -g POWERLEVEL9K_NODE_VERSION_FOREGROUND='#${config.colorScheme.palette.base0B}'
           typeset -g POWERLEVEL9K_NODE_VERSION_VISUAL_IDENTIFIER_EXPANSION=' '
-          typeset -g POWERLEVEL9K_NODE_VERSION_PREFIX="%F{#${config.lib.stylix.colors.base05}}via%f "
+          typeset -g POWERLEVEL9K_NODE_VERSION_PREFIX="%F{#${config.colorScheme.palette.base05}}via%f "
           typeset -g POWERLEVEL9K_NODE_VERSION_SUFFIX=""
           typeset -g POWERLEVEL9K_GO_VERSION_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_GO_VERSION_FOREGROUND='#${config.lib.stylix.colors.base0C}'
+          typeset -g POWERLEVEL9K_GO_VERSION_FOREGROUND='#${config.colorScheme.palette.base0C}'
           typeset -g POWERLEVEL9K_GO_VERSION_VISUAL_IDENTIFIER_EXPANSION=' '
-          typeset -g POWERLEVEL9K_GO_VERSION_PREFIX="%F{#${config.lib.stylix.colors.base05}}via%f "
+          typeset -g POWERLEVEL9K_GO_VERSION_PREFIX="%F{#${config.colorScheme.palette.base05}}via%f "
           typeset -g POWERLEVEL9K_GO_VERSION_SUFFIX=""
           typeset -g POWERLEVEL9K_RUST_VERSION_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_RUST_VERSION_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_RUST_VERSION_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_RUST_VERSION_VISUAL_IDENTIFIER_EXPANSION=' '
-          typeset -g POWERLEVEL9K_RUST_VERSION_PREFIX="%F{#${config.lib.stylix.colors.base05}}via%f "
+          typeset -g POWERLEVEL9K_RUST_VERSION_PREFIX="%F{#${config.colorScheme.palette.base05}}via%f "
           typeset -g POWERLEVEL9K_RUST_VERSION_SUFFIX=""
 
           # Execution time - with "took" prefix
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX="%F{#${config.lib.stylix.colors.base05}}took%f "
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX="%F{#${config.colorScheme.palette.base05}}took%f "
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_SUFFIX=""
 
           # Prompt char - green ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -1008,19 +1008,19 @@
 
           # Directory - soft magenta with ● prefix
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=3
-          typeset -g POWERLEVEL9K_DIR_PREFIX="%F{#${config.lib.stylix.colors.base0E}}●%f "
+          typeset -g POWERLEVEL9K_DIR_PREFIX="%F{#${config.colorScheme.palette.base0E}}●%f "
           typeset -g POWERLEVEL9K_DIR_SUFFIX=" "
 
           # Git - soft green
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0B}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0B}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base09}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base09}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=$' '
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="~"
@@ -1030,14 +1030,14 @@
 
           # Virtualenv
           typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.lib.stylix.colors.base0C}'
+          typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#${config.colorScheme.palette.base0C}'
           typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
           typeset -g POWERLEVEL9K_VIRTUALENV_PREFIX=""
           typeset -g POWERLEVEL9K_VIRTUALENV_SUFFIX=""
 
           # Execution time
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.lib.stylix.colors.base04}'
+          typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#${config.colorScheme.palette.base04}'
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=2
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION=0
           typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX=""
@@ -1045,10 +1045,10 @@
 
           # Prompt char - soft magenta ❯
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0E}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0E}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='❯ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='❯ '
@@ -1079,29 +1079,29 @@
 
           # Context - magenta username
           typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#${config.lib.stylix.colors.base0E}'
+          typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#${config.colorScheme.palette.base0E}'
           typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%n'
-          typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_CONTEXT_PREFIX=""
-          typeset -g POWERLEVEL9K_CONTEXT_SUFFIX=" %F{#${config.lib.stylix.colors.base04}}→%f "
+          typeset -g POWERLEVEL9K_CONTEXT_SUFFIX=" %F{#${config.colorScheme.palette.base04}}→%f "
           typeset -g POWERLEVEL9K_CONTEXT_VISUAL_IDENTIFIER_EXPANSION=""
 
           # Directory - blue with arrow suffix
           typeset -g POWERLEVEL9K_DIR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.lib.stylix.colors.base0D}'
+          typeset -g POWERLEVEL9K_DIR_FOREGROUND='#${config.colorScheme.palette.base0D}'
           typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
           typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
           typeset -g POWERLEVEL9K_DIR_PREFIX=""
-          typeset -g POWERLEVEL9K_DIR_SUFFIX=" %F{#${config.lib.stylix.colors.base04}}→%f "
+          typeset -g POWERLEVEL9K_DIR_SUFFIX=" %F{#${config.colorScheme.palette.base04}}→%f "
           typeset -g POWERLEVEL9K_DIR_VISUAL_IDENTIFIER_EXPANSION=""
 
           # Git - green
           typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.lib.stylix.colors.base0B}'
+          typeset -g POWERLEVEL9K_VCS_CLEAN_FOREGROUND='#${config.colorScheme.palette.base0B}'
           typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_MODIFIED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.lib.stylix.colors.base0A}'
+          typeset -g POWERLEVEL9K_VCS_UNTRACKED_FOREGROUND='#${config.colorScheme.palette.base0A}'
           typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=""
           typeset -g POWERLEVEL9K_VCS_STAGED_ICON="+"
           typeset -g POWERLEVEL9K_VCS_UNSTAGED_ICON="*"
@@ -1114,10 +1114,10 @@
 
           # Prompt char - green →
           typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND='none'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.lib.stylix.colors.base0B}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.lib.stylix.colors.base08}'
-          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.lib.stylix.colors.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND='#${config.colorScheme.palette.base0B}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_FOREGROUND='#${config.colorScheme.palette.base08}'
+          typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VICMD_FOREGROUND='#${config.colorScheme.palette.base08}'
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VIINS_CONTENT_EXPANSION='→ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_CONTENT_EXPANSION='→ '
           typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_VIINS_CONTENT_EXPANSION='→ '

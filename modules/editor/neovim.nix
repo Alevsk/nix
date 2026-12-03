@@ -9,6 +9,8 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    withRuby = false;
+    withPython3 = false;
 
     # Select theme plugin and colorscheme by currentThemeName
     plugins = let

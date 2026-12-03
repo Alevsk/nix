@@ -119,6 +119,7 @@
       "little-snitch"
       "lm-studio"
       "macdown"
+      "mullvad-vpn"
       "muse-code"
       "neo4j-desktop"
       "ngrok"

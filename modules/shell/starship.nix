@@ -6,8 +6,8 @@
   promptEngine,
   ...
 }: let
-  # Base16 color references from Stylix
-  colors = config.lib.stylix.colors;
+  # Base16 color references from nix-colors
+  colors = config.colorScheme.palette;
 
   # Helper to create hex color string
   c = base: "#${colors.${base}}";

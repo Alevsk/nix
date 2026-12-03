@@ -4,7 +4,7 @@
   ...
 }: {
   home.packages = with pkgs; [
-    go_1_26
+    go
   ];
 
   # Ensure GOPATH/bin is in PATH
@@ -12,9 +12,11 @@
 
   # Auto-install Go tools not available in nixpkgs
   home.activation.installGoTools = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    export PATH="${pkgs.go_1_26}/bin:$PATH"
-    export GOPATH="$HOME/go"
-    export GOBIN="$HOME/go/bin"
-    $DRY_RUN_CMD ${./setup/install-go-tools.sh}
+    (
+      export PATH="${pkgs.go}/bin:$PATH"
+      export GOPATH="$HOME/go"
+      export GOBIN="$HOME/go/bin"
+      $DRY_RUN_CMD ${./setup/install-go-tools.sh}
+    )
   '';
 }

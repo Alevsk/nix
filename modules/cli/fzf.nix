@@ -8,14 +8,14 @@
     defaultOptions = [
       ("--color="
         + (
-          "fg:#${config.lib.stylix.colors.base05},bg:#${config.lib.stylix.colors.base00},"
-          + "hl:#${config.lib.stylix.colors.base0D},"
-          + "fg+:#${config.lib.stylix.colors.base06},bg+:#${config.lib.stylix.colors.base01},"
-          + "hl+:#${config.lib.stylix.colors.base0E},"
-          + "border:#${config.lib.stylix.colors.base03},header:#${config.lib.stylix.colors.base0E},"
-          + "gutter:#${config.lib.stylix.colors.base00},prompt:#${config.lib.stylix.colors.base0D},"
-          + "pointer:#${config.lib.stylix.colors.base08},marker:#${config.lib.stylix.colors.base0B},"
-          + "spinner:#${config.lib.stylix.colors.base0C},info:#${config.lib.stylix.colors.base0A}"
+          "fg:#${config.colorScheme.palette.base05},bg:#${config.colorScheme.palette.base00},"
+          + "hl:#${config.colorScheme.palette.base0D},"
+          + "fg+:#${config.colorScheme.palette.base06},bg+:#${config.colorScheme.palette.base01},"
+          + "hl+:#${config.colorScheme.palette.base0E},"
+          + "border:#${config.colorScheme.palette.base03},header:#${config.colorScheme.palette.base0E},"
+          + "gutter:#${config.colorScheme.palette.base00},prompt:#${config.colorScheme.palette.base0D},"
+          + "pointer:#${config.colorScheme.palette.base08},marker:#${config.colorScheme.palette.base0B},"
+          + "spinner:#${config.colorScheme.palette.base0C},info:#${config.colorScheme.palette.base0A}"
         ))
       "--height=60%"
       "--layout=reverse"

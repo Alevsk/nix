@@ -108,42 +108,8 @@ in {
     ./modules/terminal/alacritty.nix
   ];
 
-  # Set nix-colors colorScheme (used by nix-colors modules)
+  # Set nix-colors colorScheme (provides config.colorScheme.palette across modules)
   colorScheme = selectedTheme;
-
-  # Enable Stylix with nix-colors integration
-  stylix = {
-    enable = true;
-    base16Scheme = selectedTheme;
-
-    # Configure fonts
-    fonts = {
-      monospace = {
-        package = pkgs.nerd-fonts.meslo-lg;
-        name = "MesloLGS Nerd Font";
-      };
-      sansSerif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Sans";
-      };
-      serif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Serif";
-      };
-    };
-
-    # Cursor theming is Linux-only: stylix maps stylix.cursor to
-    # home.pointerCursor behind an isLinux guard, but its x11/gtk targets
-    # still leak partial home.pointerCursor definitions on darwin, which
-    # breaks evaluation with home-manager >= Sep 2026. Keep this null on
-    # macOS; restore package/name/size only on Linux hosts.
-    # cursor = {
-    #   package = pkgs.bibata-cursors;
-    #   name = "Bibata-Modern-Classic";
-    #   size = 24;
-    # };
-    cursor = null;
-  };
 
   # Home Manager needs a bit of information about you and the paths it should manage.
   home.username = "alevsk";

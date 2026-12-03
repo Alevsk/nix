@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{...}: {
   # macOS defaults consolidated (Dock + general UI)
 
   # Dock
@@ -6,7 +6,7 @@
   system.defaults.dock.persistent-apps = [
     "/System/Applications/Launchpad.app"
     "/Applications/Alacritty.app"
-    "${pkgs.telegram-desktop}/Applications/Telegram.app"
+    "/Applications/Telegram.app"
     "/Applications/1Password.app"
     "/Applications/Google Chrome.app"
     "/Applications/Sublime\ Text.app"
