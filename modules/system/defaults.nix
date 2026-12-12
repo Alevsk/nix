@@ -4,7 +4,7 @@
   # Dock
   system.defaults.dock.autohide = false;
   system.defaults.dock.persistent-apps = [
-    "/System/Applications/Launchpad.app"
+    "/System/Applications/Apps.app"
     "/Applications/Alacritty.app"
     "/Applications/Telegram.app"
     "/Applications/1Password.app"

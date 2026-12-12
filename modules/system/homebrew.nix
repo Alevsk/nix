@@ -101,6 +101,7 @@
       "claude-code@latest"
       "codex"
       "comfy"
+      "cursor-cli"
       "discord"
       "docker-desktop"
       "dropbox"
