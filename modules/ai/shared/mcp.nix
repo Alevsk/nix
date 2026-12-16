@@ -18,6 +18,7 @@
     engram = {
       command = "${brew}/engram";
       args = ["mcp" "--tools=agent"];
+      only = ["codex" "gemini" "grok" "opencode"]; # Claude has its own memory
     };
     context7 = {
       command = "${brew}/npx";

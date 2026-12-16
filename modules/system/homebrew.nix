@@ -18,7 +18,9 @@
       "dive"
       "doctl"
       "duckdb"
+      "dvaldivia/tap/tukituki"
       "elevenlabs/tap/elevenlabs"
+      "ffmpeg-full"
       "ffmpeg"
       "gemini-cli" # better support and maintenance in brew than nix store
       "gentleman-programming/tap/engram"
@@ -107,6 +109,8 @@
       "dropbox"
       "firefox"
       "flutter"
+      "font-noto-emoji"
+      "font-noto-sans-cjk"
       "godot"
       "google-chrome"
       "google-drive"

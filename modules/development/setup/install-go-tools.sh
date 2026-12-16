@@ -16,7 +16,6 @@ mkdir -p "$GOBIN"
 # List of Go tools to install via `go install`
 # Format: binary_name=module_path@version
 GO_TOOLS=(
-    "tukituki=github.com/dvaldivia/tukituki/cmd/tukituki@latest"
     "protoc-gen-grpc-gateway=github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@v2.19.1"
     "protoc-gen-openapiv2=github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@v2.19.1"
 )

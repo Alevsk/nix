@@ -17,6 +17,10 @@
       "superpowers@claude-plugins-official" = false;
       "humanizer@humanizer" = false;
     })
+    # claude.ai account connectors are unused here; keep their tools and instructions out
+    (ai.merge "json" ".claude/settings.json" "env" {
+      ENABLE_CLAUDEAI_MCP_SERVERS = "false";
+    })
     # MCP is nix-only: drop project-scoped servers (`claude mcp add` default scope)
     ''
       if [[ ! -v DRY_RUN && -f "$HOME/.claude.json" ]]; then
