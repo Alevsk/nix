@@ -53,6 +53,7 @@
       "mactop"
       "mas"
       "minio-mc"
+      "mise" # project toolchains (mise.toml), e.g. noiva's
       "node"
       "nvm"
       "oci-cli"
