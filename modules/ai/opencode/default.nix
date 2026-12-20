@@ -23,21 +23,24 @@ in {
         effect = "deny";
       })
       ai.skills.hiddenFromOpencode))
-    (ai.merge "json" f "provider" {
+    # replace: lmstudio is written whole, so models removed below leave the file
+    (ai.replace "json" f "provider" {
       lmstudio = {
         npm = "@ai-sdk/openai-compatible";
         name = "LM Studio (local)";
         options.baseURL = "http://localhost:1234/v1";
         models = lib.genAttrs [
+          # Ids as LM Studio's /v1/models lists them
+          "qwen4-35b-a3b-mlx"
+          "huihui-qwen4-35b-a3b-abliterated"
+          "deepseek-v4-flash-0731" # served by `tukituki start deepseek` (~/Development/ollama.cpp), not LM Studio
+          "gpt-oss-120b-derestricted-mlx"
+          "qwen3.8-27b-obliterated"
           "orcasaq-2-cyber-27b-uncensored"
-          "kimi-dev-72b"
           "zai-org/glm-4.7-flash"
           "meta/muse-glimmer-1.5"
           "google/gemma-4-31b-qat"
           "qwen/qwen3.8-27b"
-          "qwen/qwen3.6-35b-a3b"
-          "qwen/qwen3-vl-30b"
-          "txgsync/gpt-oss-120b-Derestricted-mxfp4-mlx"
         ] (name: {inherit name;});
       };
     })

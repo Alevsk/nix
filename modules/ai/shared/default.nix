@@ -33,7 +33,8 @@
   };
 
   # Activation snippet: set top-level `key` of ~/`file` (json|toml) to `value`.
-  # merge keeps entries nix never wrote; own drops them (nix is the only source).
+  # merge keeps entries nix never wrote; own drops them (nix is the only source);
+  # replace is merge without deep-merging the entries it sets.
   # The store only ever holds "$VAR" placeholders. A failure warns instead of
   # aborting the rest of the activation (HM runs it under `set -e`).
   mergeWith = mode: fmt: file: key: value: let
@@ -44,8 +45,11 @@
   '';
   merge = mergeWith "merge";
   own = mergeWith "own";
+  # merge, but the entries set are replaced whole (no deep merge): nested keys
+  # dropped from nix disappear from the file too
+  replace = mergeWith "replace";
 in {
-  _module.args.ai = {inherit agentsMd skills mcp merge own;};
+  _module.args.ai = {inherit agentsMd skills mcp merge own replace;};
 
   # npx skills writes its global lock through this link: the repo file is the
   # inventory of npx-installed skills (git shows every add/remove/update)

@@ -1,9 +1,11 @@
-# ai-merge FMT FILE KEY DESIRED_JSON [merge|own]
+# ai-merge FMT FILE KEY DESIRED_JSON [merge|own|replace]
 #   Set top-level KEY of a harness-owned JSON/TOML file without touching the rest.
 #   Object values: entries in DESIRED are deep-merged into existing ones (nested
 #   objects merge, arrays/scalars replace), entries this helper wrote last run
 #   but no longer wants are pruned (state file), anything else is kept.
 #   `own` also prunes entries it never wrote: KEY holds DESIRED's entries only.
+#   `replace` is merge, but each entry DESIRED sets replaces the existing one
+#   whole instead of deep-merging, so nested keys nix drops are removed too.
 #   Non-object values (arrays, scalars) replace KEY outright.
 #   "$VAR" in strings is filled from ~/nix/.env through the environment (never
 #   argv, sed or the nix store); an unresolved $VAR aborts without writing, so
@@ -54,7 +56,8 @@ json)
     ($ENV.WANT | fromjson) as $w | ($ENV.PREV | fromjson) as $p
     | if ($w | type) == "object"
       then .[$k] = ((.[$k] // {}) | with_entries(select(.key as $n
-        | ($w | has($n)) or ($mode != "own" and ($p | index($n)) == null)))) * $w
+        | ($w | has($n)) or ($mode != "own" and ($p | index($n)) == null)))
+        | if $mode == "replace" then . + $w else . * $w end)
       else .[$k] = $w end
   ' "$file" >"$tmp"
   ;;
@@ -67,7 +70,7 @@ import tomlkit
 
 def deep(tbl, new):
     for n, v in new.items():
-        if isinstance(v, dict) and isinstance(tbl.get(n), MutableMapping):
+        if mode != "replace" and isinstance(v, dict) and isinstance(tbl.get(n), MutableMapping):
             deep(tbl[n], v)
         else:
             tbl[n] = v
