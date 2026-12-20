@@ -16,10 +16,10 @@
     "orcasaq-2-cyber-27b-uncensored" = 262144;
     "meta/muse-glimmer-1.5" = 262144;
     "zai-org/glm-4.7-flash" = 202752;
-    # Also served by `tukituki start ollama`, which loads at
-    # OLLAMA_CONTEXT_LENGTH (65536) and silently truncates longer prompts
-    "google/gemma-4-31b-qat" = 65536;
-    "qwen3.8-27b-obliterated" = 65536;
+    # Also served by `tukituki start ollama`: link_lmstudio.py gives Ollama's
+    # copy the same num_ctx (max, capped at 256K), so one limit fits both
+    "google/gemma-4-31b-qat" = 262144;
+    "qwen3.8-27b-obliterated" = 262144;
     "gpt-oss-120b-derestricted-mlx" = 131072;
     # Served by `tukituki start deepseek` (~/Development/ollama.cpp), not LM
     # Studio; must equal DEEPSEEK_CTX in its .env
