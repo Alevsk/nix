@@ -4,6 +4,27 @@
   ...
 }: let
   f = ".config/opencode/opencode.json";
+
+  # LM Studio models (ids as its /v1/models lists them) -> context window
+  # opencode compacts at. Keep it at or below what the model is loaded with
+  # (LM Studio loads at the model's max), or opencode overflows instead of
+  # compacting. Models whose max is 1M are capped at 256K to keep prompts fast.
+  lmstudioModels = {
+    "qwen4-35b-a3b-mlx" = 262144;
+    "huihui-qwen4-35b-a3b-abliterated" = 262144;
+    "qwen/qwen3.8-27b" = 262144;
+    "orcasaq-2-cyber-27b-uncensored" = 262144;
+    "meta/muse-glimmer-1.5" = 262144;
+    "zai-org/glm-4.7-flash" = 202752;
+    # Also served by `tukituki start ollama`, which loads at
+    # OLLAMA_CONTEXT_LENGTH (65536) and silently truncates longer prompts
+    "google/gemma-4-31b-qat" = 65536;
+    "qwen3.8-27b-obliterated" = 65536;
+    "gpt-oss-120b-derestricted-mlx" = 131072;
+    # Served by `tukituki start deepseek` (~/Development/ollama.cpp), not LM
+    # Studio; must equal DEEPSEEK_CTX in its .env
+    "deepseek-v4-flash-0731" = 131072;
+  };
 in {
   # Native global AGENTS.md (previously fell back to ~/.claude/CLAUDE.md)
   xdg.configFile."opencode/AGENTS.md".source = ai.agentsMd;
@@ -23,25 +44,21 @@ in {
         effect = "deny";
       })
       ai.skills.hiddenFromOpencode))
-    # replace: lmstudio is written whole, so models removed below leave the file
+    # replace: lmstudio is written whole, so models removed from lmstudioModels leave the file
     (ai.replace "json" f "provider" {
       lmstudio = {
         npm = "@ai-sdk/openai-compatible";
         name = "LM Studio (local)";
         options.baseURL = "http://localhost:1234/v1";
-        models = lib.genAttrs [
-          # Ids as LM Studio's /v1/models lists them
-          "qwen4-35b-a3b-mlx"
-          "huihui-qwen4-35b-a3b-abliterated"
-          "deepseek-v4-flash-0731" # served by `tukituki start deepseek` (~/Development/ollama.cpp), not LM Studio
-          "gpt-oss-120b-derestricted-mlx"
-          "qwen3.8-27b-obliterated"
-          "orcasaq-2-cyber-27b-uncensored"
-          "zai-org/glm-4.7-flash"
-          "meta/muse-glimmer-1.5"
-          "google/gemma-4-31b-qat"
-          "qwen/qwen3.8-27b"
-        ] (name: {inherit name;});
+        models =
+          lib.mapAttrs (name: context: {
+            inherit name;
+            limit = {
+              inherit context;
+              output = 32768; # room for reasoning models to think
+            };
+          })
+          lmstudioModels;
       };
     })
   ]);
