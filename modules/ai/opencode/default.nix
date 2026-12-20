@@ -32,7 +32,7 @@ in {
           "orcasaq-2-cyber-27b-uncensored"
           "kimi-dev-72b"
           "zai-org/glm-4.7-flash"
-          "meta/muse-glimmer"
+          "meta/muse-glimmer-1.5"
           "google/gemma-4-31b-qat"
           "qwen/qwen3.8-27b"
           "qwen/qwen3.6-35b-a3b"

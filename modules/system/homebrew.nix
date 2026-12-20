@@ -60,6 +60,7 @@
       "ollama" # better support via brew on macOS
       "opencode"
       "openjdk@17"
+      "opentofu"
       "openvpn"
       "p7zip"
       "pi-coding-agent"
